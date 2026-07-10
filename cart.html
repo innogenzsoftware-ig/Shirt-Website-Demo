@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE — Shopping Cart</title>
+  <meta name="description" content="Review your cart and checkout via WhatsApp.">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    /* ── Cart Page Layout ── */
+    .cart-page {
+      padding: 110px 0 100px;
+      min-height: 100vh;
+      background: var(--color-bg);
+    }
+
+    .cart-page-header {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 48px;
+    }
+
+    .cart-page-header h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+    }
+
+    .cart-page-header p {
+      color: var(--color-text-muted);
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 992px) {
+      .cart-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── Cart Items Panel ── */
+    .cart-items-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+
+    .cart-items-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-items-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 24px;
+      padding: 28px;
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item:hover {
+      background: var(--color-bg);
+    }
+
+    .cart-item-img {
+      width: 90px;
+      height: 110px;
+      object-fit: cover;
+      background: var(--color-bg-dark);
+      flex-shrink: 0;
+    }
+
+    .cart-item-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-category {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 4px;
+    }
+
+    .cart-item-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-meta {
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .cart-item-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .qty-btn {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border-dark);
+      color: var(--color-text);
+      width: 32px;
+      height: 32px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: var(--transition-fast);
+      font-family: var(--font-body);
+    }
+
+    .qty-btn:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .qty-display {
+      width: 40px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      padding: 4px;
+      border-radius: 2px;
+      transition: color 0.2s;
+      font-family: var(--font-body);
+    }
+
+    .remove-btn:hover {
+      color: var(--color-error);
+    }
+
+    /* ── Empty Cart ── */
+    .empty-cart {
+      text-align: center;
+      padding: 80px 40px;
+      color: var(--color-text-muted);
+    }
+
+    .empty-cart-icon {
+      margin: 0 auto 24px;
+      color: var(--color-border-dark);
+    }
+
+    .empty-cart h3 {
+      font-size: 1.4rem;
+      color: var(--color-text);
+      margin-bottom: 8px;
+    }
+
+    .empty-cart p {
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    /* ── Order Summary Panel ── */
+    .order-summary {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      position: sticky;
+      top: 90px;
+    }
+
+    .summary-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .summary-title {
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .summary-body {
+      padding: 24px 28px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+    }
+
+    .summary-row:last-of-type {
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--color-border);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    /* ── Checkout Form in Summary ── */
+    .checkout-details {
+      padding: 20px 28px 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .checkout-details h3 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .checkout-details .form-control {
+      background: var(--color-bg);
+      font-size: 0.9rem;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .checkout-form-footer {
+      padding: 20px 28px 28px;
+    }
+
+    /* ── WhatsApp Button ── */
+    .whatsapp-btn {
+      background: #25D366;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 0;
+      font-family: var(--font-body);
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe5a;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.25);
+    }
+
+    .whatsapp-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">LUX<span>E</span></a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="collection.html">Collection</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="admin/login.html" class="nav-admin-btn">Admin</a>
+        <a href="cart.html" class="cart-icon" style="color:var(--color-accent);" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <div class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ CART PAGE ═══ -->
+  <section class="cart-page">
+    <div class="container">
+
+      <div class="cart-page-header">
+        <h1>Shopping Cart</h1>
+        <p>Review your items and checkout via WhatsApp</p>
+      </div>
+
+      <div class="cart-layout">
+
+        <!-- Items -->
+        <div class="cart-items-container" id="cart-items-container">
+          <div class="cart-items-header">
+            <h2>Your Items</h2>
+          </div>
+          <div class="empty-cart">Loading cart...</div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <div class="summary-header">
+            <h2 class="summary-title">Order Summary</h2>
+          </div>
+
+          <div class="summary-body">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span>Via WhatsApp</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total</span>
+              <span id="summary-total">₹0</span>
+            </div>
+          </div>
+
+          <div class="checkout-details">
+            <h3>Delivery Details</h3>
+            <input type="text" id="co-name" class="form-control" placeholder="Full Name *" required>
+            <input type="tel" id="co-phone" class="form-control" placeholder="Phone Number *" required>
+            <textarea id="co-address" class="form-control" rows="2" placeholder="Delivery Address *" required></textarea>
+            <input type="text" id="co-coupon" class="form-control" placeholder="Coupon Code (Optional)">
+          </div>
+
+          <div class="checkout-form-footer">
+            <button id="whatsapp-checkout" class="whatsapp-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.614-.087-.112-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/>
+              </svg>
+              Order via WhatsApp
+            </button>
+            <p class="whatsapp-note">You'll be redirected to WhatsApp to confirm your order with our team directly.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const hamburger = document.getElementById('nav-hamburger');
+    const navLinks = document.getElementById('nav-links');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    }
+  </script>
+
+  <script src="js/firebase-config.js" type="module"></script>
+  <script src="js/store.js" type="module"></script>
+  <script src="js/cart.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE — Our Collection</title>
+  <meta name="description" content="Explore our full range of premium apparel — Casuals, Formals, Linen and Trending styles.">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">LUX<span>E</span></a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="collection.html" class="active">Collection</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="admin/login.html" class="nav-admin-btn">Admin</a>
+        <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <div class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ COLLECTION HEADER ═══ -->
+  <header class="collection-header">
+    <div class="container">
+      <div class="collection-header-inner">
+        <div>
+          <span class="section-label">All Styles</span>
+          <h1>Our Collection</h1>
+          <p>Explore our full range of premium apparel, curated for every occasion.</p>
+        </div>
+        <div class="filters" id="category-filters">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="Casuals">Casuals</button>
+          <button class="filter-btn" data-category="Formals">Formals</button>
+          <button class="filter-btn" data-category="Linen">Linen</button>
+          <button class="filter-btn" data-category="Trending">Trending</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ COLLECTION GRID ═══ -->
+  <section class="collection-grid-container">
+    <div class="container">
+      <div class="product-grid" id="collection-grid">
+        <p class="loading-text">Loading collection...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">LUXE</div>
+          <p class="footer-tagline">Redefining premium apparel with timeless aesthetics and uncompromising quality.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p>&copy; 2026 LUXE Premium Clothing. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const hamburger = document.getElementById('nav-hamburger');
+    const navLinks = document.getElementById('nav-links');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    }
+  </script>
+
+  <script src="js/firebase-config.js" type="module"></script>
+  <script src="js/store.js" type="module"></script>
+  <script src="js/api.js" type="module"></script>
+  <script src="js/collection.js" type="module"></script>
+</body>
+</html>

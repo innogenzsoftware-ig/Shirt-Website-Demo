@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE Admin — Dashboard</title>
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>LUXE</h2>
+        <p>Admin Dashboard</p>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="#" class="nav-item active" data-target="products-section">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Products
+        </a></li>
+        <li><a href="#" class="nav-item" data-target="homepage-section">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Homepage
+        </a></li>
+        <li><a href="#" class="nav-item" data-target="reviews-section">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Reviews
+        </a></li>
+        <li><a href="#" class="nav-item" data-target="messages-section">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Messages
+        </a></li>
+        <li><a href="#" class="nav-item" data-target="settings-section">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Store Settings
+        </a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn">Logout</button>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <main class="main-content">
+
+      <!-- ── Products ── -->
+      <section id="products-section" class="content-section active">
+        <div class="section-header">
+          <h2>Product Management</h2>
+          <button id="add-product-btn" class="btn btn-primary btn-sm">+ Add Product</button>
+        </div>
+        <div class="card table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-list">
+              <tr><td colspan="6" style="text-align:center; color:var(--color-text-muted); padding:32px;">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── Homepage ── -->
+      <section id="homepage-section" class="content-section">
+        <div class="section-header">
+          <h2>Homepage Management</h2>
+        </div>
+        <div class="card" style="max-width:600px;">
+          <h3 style="font-size:1rem; font-weight:700; margin-bottom:24px; font-family:var(--font-body);">Hero Banner</h3>
+          <form>
+            <div class="form-group">
+              <label>Hero Title</label>
+              <input type="text" class="form-control" value="Elevate Your Style">
+            </div>
+            <div class="form-group">
+              <label>Hero Subtitle</label>
+              <input type="text" class="form-control" value="Discover the premium collection crafted for the modern individual.">
+            </div>
+            <div class="form-group">
+              <label>Hero Image Upload</label>
+              <input type="file" class="form-control" style="padding:10px;">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm">Save Changes</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── Reviews ── -->
+      <section id="reviews-section" class="content-section">
+        <div class="section-header">
+          <h2>Customer Reviews</h2>
+        </div>
+        <div class="card table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Rating</th>
+                <th>Message</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-reviews-list">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── Messages ── -->
+      <section id="messages-section" class="content-section">
+        <div class="section-header">
+          <h2>Contact Messages</h2>
+        </div>
+        <div class="card">
+          <p style="color:var(--color-text-muted); font-size:0.9rem;">No new messages.</p>
+        </div>
+      </section>
+
+      <!-- ── Settings ── -->
+      <section id="settings-section" class="content-section">
+        <div class="section-header">
+          <h2>Store Settings</h2>
+        </div>
+        <div class="card" style="max-width:600px;">
+          <form>
+            <div class="form-group">
+              <label>Shop Name</label>
+              <input type="text" class="form-control" value="LUXE Premium Clothing">
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number</label>
+              <input type="text" class="form-control" value="1234567890">
+            </div>
+            <div class="form-group">
+              <label>Store Address</label>
+              <input type="text" class="form-control" value="123 Luxury Avenue, Fashion District, NY 10001">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm">Save Settings</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── Product Modal ── -->
+      <div id="product-modal" class="modal">
+        <div class="modal-content">
+          <h2 id="modal-title" style="font-size:1.4rem; margin-bottom:24px;">Add Product</h2>
+          <form id="product-form">
+            <input type="hidden" id="product-id">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="product-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Price (₹)</label>
+              <input type="number" id="product-price" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="product-category" class="form-control" required>
+                <option value="" disabled selected>Select a category</option>
+                <option value="Casuals">Casuals</option>
+                <option value="Formals">Formals</option>
+                <option value="Linen">Linen</option>
+                <option value="Trending">Trending</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Product Image</label>
+              <input type="file" id="product-image-file" class="form-control" accept="image/*" style="padding:10px;">
+              <input type="hidden" id="product-image">
+              <img id="current-image-preview" src="" style="width:80px; height:96px; object-fit:cover; margin-top:12px; display:none; border-radius:2px; border:1px solid var(--color-border);">
+            </div>
+            <div class="form-group">
+              <label>Sizes (comma separated)</label>
+              <input type="text" id="product-sizes" class="form-control" placeholder="S, M, L, XL" required>
+            </div>
+            <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+              <input type="checkbox" id="product-soldout" style="width:18px; height:18px; accent-color:var(--color-accent); cursor:pointer;">
+              <label for="product-soldout" style="margin:0; text-transform:none; letter-spacing:0; font-weight:500; color:var(--color-text-secondary);">Mark as Sold Out</label>
+            </div>
+            <div style="display:flex; gap:12px; margin-top:28px;">
+              <button type="submit" class="btn btn-primary">Save Product</button>
+              <button type="button" id="close-modal-btn" class="btn btn-ghost">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../js/api.js" type="module"></script>
+  <script src="js/admin.js" type="module"></script>
+</body>
+</html>
