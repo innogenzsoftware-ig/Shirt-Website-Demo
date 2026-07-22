@@ -1,186 +1,497 @@
 import { api } from '../../js/api.js';
+import { toast, validate } from '../../js/validation.js';
+
+/* ═══════════════════════════════════════════════════
+   ADMIN.JS — Full admin panel with:
+   • Product CRUD with validation & image preview
+   • Reviews management
+   • Homepage / Store settings update
+   • Toast notifications replacing all alerts/confirms
+   • Duplicate submission prevention
+═══════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Check Auth
+
+  // ── Auth Guard ──────────────────────────────────
   if (!localStorage.getItem('luxe_admin_auth')) {
     window.location.href = 'login.html';
+    return;
   }
 
-  // Logout
+  // ── Logout ──────────────────────────────────────
   document.getElementById('logout-btn').addEventListener('click', () => {
     localStorage.removeItem('luxe_admin_auth');
-    window.location.href = 'login.html';
+    toast.info('Logged Out', 'You have been signed out.');
+    setTimeout(() => { window.location.href = 'login.html'; }, 1000);
   });
 
-  // Tab Navigation
-  const navItems = document.querySelectorAll('.nav-item');
-  const sections = document.querySelectorAll('.content-section');
-
-  navItems.forEach(item => {
-    item.addEventListener('click', (e) => {
+  // ── Sidebar Navigation ─────────────────────────
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', e => {
       e.preventDefault();
-      // Remove active from all
-      navItems.forEach(nav => nav.classList.remove('active'));
-      sections.forEach(sec => sec.classList.remove('active'));
-      
-      // Add active to clicked
-      e.target.classList.add('active');
-      const targetId = e.target.getAttribute('data-target');
-      document.getElementById(targetId).classList.add('active');
+      const target = e.currentTarget.dataset.target;
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById(target)?.classList.add('active');
     });
   });
 
-  // Modal logic
-  const modal = document.getElementById('product-modal');
-  const addBtn = document.getElementById('add-product-btn');
-  const closeBtn = document.getElementById('close-modal-btn');
-  const form = document.getElementById('product-form');
-  const imageFileInput = document.getElementById('product-image-file');
-  const imageHiddenInput = document.getElementById('product-image');
-  const imagePreview = document.getElementById('current-image-preview');
+  // ── Load Settings & Pre-populate Forms ────────
+  async function loadSettings() {
+    try {
+      const settings = await api.getSettings?.();
+      if (!settings) return;
 
-  imageFileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        imageHiddenInput.value = e.target.result;
-        imagePreview.src = e.target.result;
-        imagePreview.style.display = 'block';
-      };
-      reader.readAsDataURL(file);
+      // Homepage Form
+      if (document.getElementById('hero-title-input')) {
+        document.getElementById('hero-title-input').value = settings.heroTitle || '';
+      }
+      if (document.getElementById('hero-subtitle-input')) {
+        document.getElementById('hero-subtitle-input').value = settings.heroSubtitle || '';
+      }
+      if (document.getElementById('offer-title-input')) {
+        document.getElementById('offer-title-input').value = settings.offerTitle || '';
+      }
+      if (document.getElementById('offer-desc-input')) {
+        document.getElementById('offer-desc-input').value = settings.offerDesc || '';
+      }
+
+      // Store Settings Form
+      if (document.getElementById('settings-shopname')) {
+        document.getElementById('settings-shopname').value = settings.shopName || '';
+      }
+      if (document.getElementById('settings-whatsapp')) {
+        document.getElementById('settings-whatsapp').value = settings.whatsapp || '';
+      }
+      if (document.getElementById('settings-address')) {
+        document.getElementById('settings-address').value = settings.address || '';
+      }
+      if (document.getElementById('settings-phone')) {
+        document.getElementById('settings-phone').value = settings.phone || '';
+      }
+      if (document.getElementById('settings-hours')) {
+        document.getElementById('settings-hours').value = settings.hours || '';
+      }
+      if (document.getElementById('settings-map')) {
+        document.getElementById('settings-map').value = settings.mapEmbed || '';
+      }
+      if (document.getElementById('settings-instagram')) {
+        document.getElementById('settings-instagram').value = settings.instagram || '';
+      }
+      if (document.getElementById('settings-facebook')) {
+        document.getElementById('settings-facebook').value = settings.facebook || '';
+      }
+    } catch (err) {
+      console.error('Error loading settings in admin panel:', err);
     }
+  }
+
+  await loadSettings();
+
+  // ═══════════════════════════════════════════════
+  //  PRODUCTS SECTION
+  // ═══════════════════════════════════════════════
+  const modal       = document.getElementById('product-modal');
+  const addBtn      = document.getElementById('add-product-btn');
+  const closeBtn    = document.getElementById('close-modal-btn');
+  const productForm = document.getElementById('product-form');
+  const imageFileInput  = document.getElementById('product-image-file');
+  const imageHiddenInput = document.getElementById('product-image');
+  const imagePreview    = document.getElementById('current-image-preview');
+
+  // ── Image File Handler with Validation ─────────
+  imageFileInput?.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const err = validate.validateImageFile(file);
+    if (err) {
+      toast.error('Invalid Image', err);
+      imageFileInput.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      imageHiddenInput.value = ev.target.result;
+      imagePreview.src       = ev.target.result;
+      imagePreview.style.display = 'block';
+      // Clear image field error if shown
+      const imgGrp = imageFileInput.closest('.form-group');
+      imgGrp?.querySelector('.lx-field-error')?.remove();
+    };
+    reader.readAsDataURL(file);
   });
 
-  addBtn.onclick = (e) => {
+  // ── Open Add Modal ──────────────────────────────
+  addBtn?.addEventListener('click', e => {
     e.preventDefault();
-    form.reset();
-    document.getElementById('product-id').value = '';
-    imageHiddenInput.value = '';
+    openModal('add');
+  });
+
+  // ── Close Modal ─────────────────────────────────
+  closeBtn?.addEventListener('click', () => closeModal());
+  modal?.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+
+  function openModal(mode, product = null) {
+    productForm.reset();
+    productForm.querySelectorAll('.lx-field-error').forEach(el => el.remove());
+    productForm.querySelectorAll('.form-control').forEach(el => {
+      el.classList.remove('lx-valid', 'lx-invalid');
+    });
     imagePreview.style.display = 'none';
-    document.getElementById('modal-title').textContent = 'Add Product';
+    imageHiddenInput.value     = '';
+
+    document.getElementById('modal-title').textContent = mode === 'edit' ? 'Edit Product' : 'Add Product';
+    document.getElementById('product-id').value = '';
+
+    if (mode === 'edit' && product) {
+      document.getElementById('product-id').value        = product.id;
+      document.getElementById('product-name').value      = product.name;
+      document.getElementById('product-price').value     = product.price;
+      document.getElementById('product-category').value  = product.category;
+      document.getElementById('product-sizes').value     = product.sizes.join(', ');
+      document.getElementById('product-soldout').checked = product.isSoldOut;
+      document.getElementById('product-description').value = product.description || '';
+      imageHiddenInput.value = product.image || '';
+      if (product.image) {
+        imagePreview.src          = product.image;
+        imagePreview.style.display = 'block';
+      }
+    }
     modal.classList.add('active');
-  };
+  }
 
-  closeBtn.onclick = () => {
+  function closeModal() {
     modal.classList.remove('active');
-  };
+  }
 
-  form.onsubmit = async (e) => {
+  // ── Product Form Submit ─────────────────────────
+  productForm?.addEventListener('submit', async e => {
     e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    btn.textContent = 'Saving...';
-    
+
+    // Validate
+    if (!validate.validateProduct(productForm)) {
+      toast.error('Validation Error', 'Please fix the highlighted fields before saving.');
+      return;
+    }
+
+    const saveBtn = productForm.querySelector('button[type="submit"]');
+    validate.setLoading(saveBtn, true, 'Saving...');
+
     const id = document.getElementById('product-id').value;
+    const sizesRaw = document.getElementById('product-sizes').value;
+    const sizes    = sizesRaw.split(',').map(s => validate.sanitize(s)).filter(Boolean);
+
+    if (sizes.length === 0) {
+      validate._applyFieldState(document.getElementById('product-sizes'), 'At least one size is required.');
+      toast.error('Validation Error', 'At least one size must be entered.');
+      validate.setLoading(saveBtn, false, 'Save Product');
+      return;
+    }
+
     const productData = {
-      name: document.getElementById('product-name').value,
-      price: parseFloat(document.getElementById('product-price').value),
-      category: document.getElementById('product-category').value,
-      image: document.getElementById('product-image').value || 'https://via.placeholder.com/500x750',
-      sizes: document.getElementById('product-sizes').value.split(',').map(s => s.trim()),
-      isSoldOut: document.getElementById('product-soldout').checked
+      name:        validate.sanitize(document.getElementById('product-name').value),
+      price:       parseFloat(document.getElementById('product-price').value),
+      category:    document.getElementById('product-category').value,
+      description: validate.sanitize(document.getElementById('product-description').value),
+      image:       imageHiddenInput.value || 'https://via.placeholder.com/500x750?text=LUXE',
+      sizes,
+      isSoldOut:   document.getElementById('product-soldout').checked,
     };
+
+    // Prevent duplicate products
+    if (!id) {
+      const existing = await api.getProducts();
+      const duplicate = existing.find(p =>
+        p.name.toLowerCase() === productData.name.toLowerCase()
+      );
+      if (duplicate) {
+        toast.warning('Duplicate Product', `A product named "${productData.name}" already exists.`);
+        validate.setLoading(saveBtn, false, 'Save Product');
+        return;
+      }
+    }
 
     try {
       if (id) {
         await api.updateProduct(id, productData);
+        toast.success('Product Updated', `"${productData.name}" has been updated successfully.`);
       } else {
         await api.addProduct(productData);
+        toast.success('Product Added', `"${productData.name}" has been added to the collection.`);
       }
-      modal.classList.remove('active');
+      closeModal();
       await loadProducts();
-    } catch (err) {
-      alert('Error saving product');
+    } catch {
+      toast.error('Save Failed', 'Something went wrong. Please try again.');
     } finally {
-      btn.disabled = false;
-      btn.textContent = 'Save';
+      validate.setLoading(saveBtn, false, 'Save Product');
     }
-  };
+  });
 
-  // Load Products
-  const productsList = document.getElementById('admin-products-list');
+  // ── Load & Render Products Table ────────────────
   async function loadProducts() {
+    const tbody = document.getElementById('admin-products-list');
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--color-text-muted);">
+      <span class="lx-spinner" style="border-color:rgba(0,0,0,0.15);border-top-color:var(--color-accent);width:18px;height:18px;"></span>
+      Loading…
+    </td></tr>`;
+
     try {
       const products = await api.getProducts();
-      productsList.innerHTML = '';
+      tbody.innerHTML = '';
+
+      if (!products.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:32px;">No products found. Click "+ Add Product" to get started.</td></tr>';
+        return;
+      }
+
       products.forEach(p => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><img src="${p.image}" alt="img"></td>
-          <td>${p.name}</td>
+          <td><img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/52x64'"></td>
+          <td><strong>${p.name}</strong>${p.description ? `<br><span style="font-size:0.78rem;color:var(--color-text-muted)">${p.description.slice(0,60)}${p.description.length>60?'…':''}</span>` : ''}</td>
           <td>₹${p.price.toLocaleString('en-IN')}</td>
           <td>${p.category}</td>
-          <td>
-            <span class="status-badge ${p.isSoldOut ? 'status-sold' : 'status-active'}">
-              ${p.isSoldOut ? 'Sold Out' : 'Available'}
-            </span>
-          </td>
+          <td>${p.sizes.join(', ')}</td>
+          <td><span class="status-badge ${p.isSoldOut ? 'status-sold' : 'status-active'}">${p.isSoldOut ? 'Sold Out' : 'Available'}</span></td>
           <td>
             <button class="action-btn edit-btn" data-id="${p.id}">Edit</button>
             <button class="action-btn delete delete-btn" data-id="${p.id}">Delete</button>
           </td>
         `;
-        productsList.appendChild(tr);
+        tbody.appendChild(tr);
       });
 
-      // Bind Edit Buttons
-      document.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.onclick = async (e) => {
-          const id = e.target.dataset.id;
-          const prod = products.find(p => p.id === id);
-          if (prod) {
-            document.getElementById('modal-title').textContent = 'Edit Product';
-            document.getElementById('product-id').value = prod.id;
-            document.getElementById('product-name').value = prod.name;
-            document.getElementById('product-price').value = prod.price;
-            document.getElementById('product-category').value = prod.category;
-            document.getElementById('product-image').value = prod.image;
-            document.getElementById('current-image-preview').src = prod.image;
-            document.getElementById('current-image-preview').style.display = 'block';
-            document.getElementById('product-image-file').value = ''; // clear file input
-            document.getElementById('product-sizes').value = prod.sizes.join(', ');
-            document.getElementById('product-soldout').checked = prod.isSoldOut;
-            modal.classList.add('active');
-          }
-        };
+      // Edit buttons
+      tbody.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prod = products.find(p => p.id === btn.dataset.id);
+          if (prod) openModal('edit', prod);
+        });
       });
 
-      // Bind Delete Buttons
-      document.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.onclick = async (e) => {
-          if (confirm('Are you sure you want to delete this product?')) {
-            await api.deleteProduct(e.target.dataset.id);
-            await loadProducts();
-          }
-        };
+      // Delete buttons
+      tbody.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const prod = products.find(p => p.id === btn.dataset.id);
+          showConfirm(
+            `Delete "${prod?.name}"?`,
+            'This action cannot be undone.',
+            async () => {
+              try {
+                await api.deleteProduct(btn.dataset.id);
+                toast.success('Product Deleted', `"${prod?.name}" has been removed.`);
+                await loadProducts();
+              } catch {
+                toast.error('Delete Failed', 'Could not delete product. Please try again.');
+              }
+            }
+          );
+        });
       });
-
-    } catch (err) {
-      productsList.innerHTML = '<tr><td colspan="6">Error loading products</td></tr>';
+    } catch {
+      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--color-error);padding:20px;">Failed to load products.</td></tr>';
+      toast.error('Load Error', 'Could not load products from the server.');
     }
   }
 
-  loadProducts();
+  await loadProducts();
 
-  // Load Reviews
+  // ═══════════════════════════════════════════════
+  //  REVIEWS SECTION
+  // ═══════════════════════════════════════════════
   const reviewsList = document.getElementById('admin-reviews-list');
-  try {
-    const reviews = await api.getReviews();
-    reviewsList.innerHTML = '';
-    reviews.forEach(r => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${r.name}</td>
-        <td>${'★'.repeat(r.rating)}</td>
-        <td>"${r.message}"</td>
-        <td>
-          <button class="action-btn delete" onclick="alert('Delete Review')">Delete</button>
-        </td>
-      `;
-      reviewsList.appendChild(tr);
+  async function loadReviews() {
+    try {
+      const reviews = await api.getReviews();
+      reviewsList.innerHTML = '';
+
+      if (!reviews.length) {
+        reviewsList.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--color-text-muted);padding:32px;">No reviews yet.</td></tr>';
+        return;
+      }
+
+      reviews.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${validate.sanitize(r.name)}</strong></td>
+          <td style="color:var(--color-accent);font-size:1rem;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</td>
+          <td style="max-width:320px;">"${validate.sanitize(r.message)}"</td>
+          <td><button class="action-btn delete delete-review-btn" data-id="${r.id}">Delete</button></td>
+        `;
+        reviewsList.appendChild(tr);
+      });
+
+      reviewsList.querySelectorAll('.delete-review-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          showConfirm('Delete this review?', 'This cannot be undone.', async () => {
+            try {
+              await api.deleteReview?.(btn.dataset.id);
+              toast.success('Review Deleted', 'The review has been removed.');
+              await loadReviews();
+            } catch {
+              toast.error('Delete Failed', 'Could not delete review. Please try again.');
+            }
+          });
+        });
+      });
+    } catch {
+      reviewsList.innerHTML = '<tr><td colspan="4" style="color:var(--color-error)">Error loading reviews.</td></tr>';
+    }
+  }
+  await loadReviews();
+
+  // ── Review Submission Form ───────────────────────
+  const reviewForm = document.getElementById('admin-review-form');
+  if (reviewForm) {
+    validate.init(reviewForm);
+    reviewForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name    = validate.sanitize(document.getElementById('review-name').value);
+      const rating  = parseInt(document.getElementById('review-rating').value);
+      const message = validate.sanitize(document.getElementById('review-message').value);
+
+      const errors = validate.validateReview(name, rating, message);
+      if (errors.length) {
+        toast.error('Validation Error', errors[0]);
+        return;
+      }
+
+      const submitBtn = reviewForm.querySelector('button[type="submit"]');
+      validate.setLoading(submitBtn, true, 'Submitting...');
+
+      try {
+        await api.addReview?.({ name, rating, message });
+        toast.success('Review Added', `Review by ${name} has been submitted.`);
+        reviewForm.reset();
+        await loadReviews();
+      } catch {
+        toast.error('Submit Failed', 'Could not submit review. Please try again.');
+      } finally {
+        validate.setLoading(submitBtn, false, 'Add Review');
+      }
     });
-  } catch (err) {
-    reviewsList.innerHTML = '<tr><td colspan="4">Error loading reviews</td></tr>';
+  }
+
+  // ═══════════════════════════════════════════════
+  //  HOMEPAGE SETTINGS
+  // ═══════════════════════════════════════════════
+  const homepageForm = document.getElementById('homepage-form');
+  if (homepageForm) {
+    validate.init(homepageForm);
+    homepageForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!validate.validateAll(homepageForm)) {
+        toast.error('Validation Error', 'Please fix highlighted fields.');
+        return;
+      }
+      const saveBtn = homepageForm.querySelector('button[type="submit"]');
+      validate.setLoading(saveBtn, true, 'Saving...');
+      try {
+        const settings = {
+          heroTitle:    validate.sanitize(document.getElementById('hero-title-input').value),
+          heroSubtitle: validate.sanitize(document.getElementById('hero-subtitle-input').value),
+          offerTitle:   validate.sanitize(document.getElementById('offer-title-input')?.value || ''),
+          offerDesc:    validate.sanitize(document.getElementById('offer-desc-input')?.value || ''),
+        };
+        await api.updateSettings?.(settings);
+        toast.success('Banner Updated', 'Homepage content has been saved successfully.');
+      } catch {
+        toast.error('Save Failed', 'Could not save homepage settings.');
+      } finally {
+        validate.setLoading(saveBtn, false, 'Save Changes');
+      }
+    });
+  }
+
+  // ═══════════════════════════════════════════════
+  //  STORE SETTINGS
+  // ═══════════════════════════════════════════════
+  const settingsForm = document.getElementById('settings-form');
+  if (settingsForm) {
+    validate.init(settingsForm);
+    settingsForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!validate.validateAll(settingsForm)) {
+        toast.error('Validation Error', 'Please fix highlighted fields.');
+        return;
+      }
+
+      // WhatsApp number validation
+      const waInput  = document.getElementById('settings-whatsapp');
+      const waDigits = (waInput?.value || '').replace(/\D/g, '');
+      if (waDigits.length < 10 || waDigits.length > 15) {
+        validate._applyFieldState(waInput, 'Enter a valid WhatsApp number (10–15 digits).');
+        toast.error('Invalid Number', 'WhatsApp number must be 10–15 digits.');
+        return;
+      }
+
+      const saveBtn = settingsForm.querySelector('button[type="submit"]');
+      validate.setLoading(saveBtn, true, 'Saving...');
+      try {
+        const settings = {
+          shopName:   validate.sanitize(document.getElementById('settings-shopname').value),
+          whatsapp:   waDigits,
+          address:    validate.sanitize(document.getElementById('settings-address').value),
+          phone:      validate.sanitize(document.getElementById('settings-phone')?.value || ''),
+          hours:      validate.sanitize(document.getElementById('settings-hours')?.value || ''),
+          mapEmbed:   document.getElementById('settings-map')?.value || '',
+          instagram:  validate.sanitize(document.getElementById('settings-instagram')?.value || ''),
+          facebook:   validate.sanitize(document.getElementById('settings-facebook')?.value || ''),
+        };
+        await api.updateSettings?.(settings);
+        toast.success('Settings Saved', 'Store settings have been updated successfully.');
+      } catch {
+        toast.error('Save Failed', 'Could not save store settings. Please try again.');
+      } finally {
+        validate.setLoading(saveBtn, false, 'Save Settings');
+      }
+    });
+  }
+
+  // ═══════════════════════════════════════════════
+  //  CUSTOM CONFIRM DIALOG (replaces window.confirm)
+  // ═══════════════════════════════════════════════
+  function showConfirm(title, message, onConfirm) {
+    const existing = document.getElementById('lx-confirm-dialog');
+    if (existing) existing.remove();
+
+    const dialog = document.createElement('div');
+    dialog.id    = 'lx-confirm-dialog';
+    dialog.style.cssText = `
+      position:fixed;inset:0;z-index:99998;
+      background:rgba(26,26,26,0.72);
+      display:flex;align-items:center;justify-content:center;
+      backdrop-filter:blur(4px);padding:20px;
+    `;
+    dialog.innerHTML = `
+      <div style="background:#fff;border-radius:4px;padding:36px;max-width:420px;width:100%;
+                  box-shadow:0 24px 64px rgba(0,0,0,0.2);border:1px solid var(--color-border);">
+        <h3 style="font-family:var(--font-display);font-size:1.25rem;margin-bottom:10px;">${title}</h3>
+        <p style="color:var(--color-text-muted);font-size:0.9rem;margin-bottom:28px;">${message}</p>
+        <div style="display:flex;gap:12px;justify-content:flex-end;">
+          <button id="lx-confirm-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+          <button id="lx-confirm-ok"
+            style="background:#C0392B;color:#fff;border:none;padding:10px 24px;
+                   font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+                   cursor:pointer;border-radius:2px;font-family:var(--font-body);">
+            Delete
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(dialog);
+
+    document.getElementById('lx-confirm-cancel').onclick = () => dialog.remove();
+    document.getElementById('lx-confirm-ok').onclick     = async () => {
+      dialog.remove();
+      await onConfirm();
+    };
+    dialog.onclick = e => { if (e.target === dialog) dialog.remove(); };
   }
 });

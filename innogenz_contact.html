@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Innogenz Software — DEMO Clothing Store</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <style>
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+
+    /* ── Back Link ── */
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+      padding: 32px 0 0;
+    }
+    .back-home:hover {
+      color: var(--color-accent);
+    }
+
+    /* ── Hero ── */
+    .ig-hero {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .ig-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,169,110,0.12);
+      border: 1px solid rgba(201,169,110,0.3);
+      color: var(--color-accent);
+      padding: 6px 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 24px;
+      font-family: var(--font-body);
+    }
+    .ig-hero h1 {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: #fff;
+    }
+    .ig-hero h1 em {
+      color: var(--color-accent);
+      font-style: italic;
+    }
+    .ig-hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 660px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-family: var(--font-body);
+    }
+
+    /* ── Main Layout ── */
+    .ig-main {
+      padding: 64px 0 80px;
+    }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .ig-grid { grid-template-columns: 1fr; }
+      .ig-hero h1 { font-size: 2rem; }
+    }
+
+    /* ── Info Card ── */
+    .ig-info-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 40px;
+      margin-bottom: 24px;
+    }
+    .ig-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .ig-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .ig-divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: 24px 0;
+    }
+
+    /* Detail Items */
+    .ig-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .ig-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .ig-detail-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(201,169,110,0.1);
+      color: var(--color-accent-dark);
+    }
+    .ig-detail-label {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-family: var(--font-body);
+    }
+    .ig-detail-value {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      word-break: break-all;
+      transition: color 0.2s;
+      font-family: var(--font-body);
+    }
+    a.ig-detail-value:hover {
+      color: var(--color-accent);
+    }
+
+    /* ── Service Chips ── */
+    .ig-services-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 32px;
+    }
+    .ig-services-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 20px;
+      font-family: var(--font-body);
+    }
+    .ig-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ig-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      border: 1px solid var(--color-border-dark);
+      color: var(--color-text-secondary);
+      background: var(--color-surface-alt);
+      transition: all 0.25s;
+      cursor: default;
+    }
+    .ig-chip:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ── Form Card ── */
+    .ig-form-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 48px;
+    }
+    .ig-form-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--color-text);
+    }
+    .ig-form-header p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 32px;
+      font-family: var(--font-body);
+    }
+
+    /* Form fields using store's design system */
+    .ig-form .form-group { margin-bottom: 22px; }
+    .ig-form .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: 8px;
+      font-family: var(--font-body);
+    }
+    .ig-form .form-control {
+      width: 100%;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-dark);
+      color: var(--color-text);
+      padding: 14px 16px;
+      border-radius: 2px;
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      transition: var(--transition-fast);
+      box-sizing: border-box;
+    }
+    .ig-form .form-control::placeholder {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+    .ig-form .form-control:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+      outline: none;
+    }
+    .ig-form textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .ig-form select.form-control {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239A9A9A'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    .ig-char-count {
+      text-align: right;
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      margin-top: 6px;
+      font-family: var(--font-body);
+    }
+    .ig-form .btn-submit {
+      width: 100%;
+      background: var(--color-primary);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-body);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .ig-form .btn-submit:hover {
+      background: var(--color-primary-hover);
+    }
+    .ig-form .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .ig-form-note {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 16px;
+      font-family: var(--font-body);
+    }
+
+    /* ── Success Overlay ── */
+    .ig-success {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 48px 0;
+      animation: igFadeIn 0.4s ease;
+    }
+    .ig-success-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(39,174,96,0.1);
+      border: 2px solid var(--color-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-success);
+      margin-bottom: 20px;
+    }
+    .ig-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin: 0 0 10px;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+    .ig-success p {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    @keyframes igFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="ig-hero">
+    <div class="container">
+      <a href="index.html" class="back-home" style="color: rgba(255,255,255,0.5); position: absolute; top: 20px; left: 20px;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Store
+      </a>
+      <div class="ig-hero-tag">
+        <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Get In Touch
+      </div>
+      <h1>Let's Build Something<br><em>Amazing Together</em></h1>
+      <p>Whether you need a website, a mobile app, an AI solution, or stunning design assets — <strong>Innogenz Software</strong> is here to bring your vision to life.</p>
+    </div>
+  </section>
+
+  <!-- ═══ MAIN ═══ -->
+  <section class="ig-main">
+    <div class="container">
+      <div class="ig-grid">
+
+        <!-- Left Column -->
+        <div>
+          <!-- Company Card -->
+          <div class="ig-info-card">
+            <div class="ig-brand-name">Innogenz Software</div>
+            <p class="ig-desc">We are a dynamic tech startup committed to delivering innovative, high-quality digital solutions that empower individuals and businesses to thrive in the digital era.</p>
+            <hr class="ig-divider">
+            <div class="ig-details">
+              <div class="ig-detail-item">
+                <div class="ig-detail-icon">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div class="ig-detail-label">Email Us</div>
+                  <a href="mailto:innogenzsoftware.ig@gmail.com" class="ig-detail-value">innogenzsoftware.ig@gmail.com</a>
+                </div>
+              </div>
+              <div class="ig-detail-item">
+                <div class="ig-detail-icon">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </div>
+                <div>
+                  <div class="ig-detail-label">Instagram</div>
+                  <a href="https://instagram.com" target="_blank" class="ig-detail-value">@innogenz</a>
+                </div>
+              </div>
+              <div class="ig-detail-item">
+                <div class="ig-detail-icon">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="ig-detail-label">Response Time</div>
+                  <span class="ig-detail-value">Usually within 24 hours</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Services Card -->
+          <div class="ig-services-card">
+            <h3 class="ig-services-title">We Can Help You With</h3>
+            <div class="ig-chips">
+              <span class="ig-chip">🎨 Logo & Poster Design</span>
+              <span class="ig-chip">🌐 Websites</span>
+              <span class="ig-chip">📱 Mobile Apps</span>
+              <span class="ig-chip">🤖 AI Solutions</span>
+              <span class="ig-chip">💬 Chatbots</span>
+              <span class="ig-chip">🎓 Final Year Projects</span>
+              <span class="ig-chip">🖼️ Banners & Branding</span>
+              <span class="ig-chip">✨ And Much More</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Form -->
+        <div class="ig-form-card" id="form-container">
+          <div class="ig-form-header">
+            <h2>Send Us a Message</h2>
+            <p>Fill in the details below and we'll get back to you as soon as possible.</p>
+          </div>
+
+          <form id="innogenz-form" class="ig-form" novalidate>
+            <div class="form-group">
+              <label for="ig-name">Your Name *</label>
+              <input type="text" id="ig-name" class="form-control" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="ig-email">Email Address *</label>
+              <input type="email" id="ig-email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="ig-service">What Do You Need? *</label>
+              <select id="ig-service" class="form-control" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option value="Logo & Design">🎨 Logo & Design (Logos, Posters, Banners)</option>
+                <option value="Website Development">🌐 Website Development</option>
+                <option value="Mobile App Development">📱 Mobile App Development</option>
+                <option value="AI Solutions & Chatbots">🤖 AI Solutions & Chatbots</option>
+                <option value="Final Year Project">🎓 Final Year Project</option>
+                <option value="Presentation & Documents">📄 Presentation & Documents</option>
+                <option value="Other">✨ Other / Custom Requirement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ig-message">Tell Us About Your Project *</label>
+              <textarea id="ig-message" class="form-control" rows="6" placeholder="Describe your project, requirements, budget, timeline, or anything else you'd like us to know..." required></textarea>
+              <div class="ig-char-count" id="charCount">0 / 1000 characters</div>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">Send Message to Innogenz</button>
+            <p class="ig-form-note">Your message will be sent directly to <strong>innogenzsoftware.ig@gmail.com</strong>.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { api } from './js/api.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const textarea = document.getElementById('ig-message');
+      const charCount = document.getElementById('charCount');
+      if (textarea && charCount) {
+        textarea.addEventListener('input', () => {
+          const len = textarea.value.length;
+          charCount.textContent = `${len} / 1000 characters`;
+          if (len > 1000) textarea.value = textarea.value.substring(0, 1000);
+        });
+      }
+
+      const form = document.getElementById('innogenz-form');
+      const container = document.getElementById('form-container');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('ig-name').value.trim();
+        const email = document.getElementById('ig-email').value.trim();
+        const service = document.getElementById('ig-service').value;
+        const message = document.getElementById('ig-message').value.trim();
+
+        if (!name || !email || !service || !message) return;
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+
+        try {
+          await api.submitContactForm({ name, email, service, message });
+          container.innerHTML = `
+            <div class="ig-success">
+              <div class="ig-success-circle">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out to <strong>Innogenz Software</strong>.<br>We'll respond to your email at <strong>${email}</strong> within 24 hours.</p>
+            </div>
+          `;
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = 'Send Message to Innogenz';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

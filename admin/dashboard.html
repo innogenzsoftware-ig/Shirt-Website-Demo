@@ -66,12 +66,13 @@
                 <th>Name</th>
                 <th>Price</th>
                 <th>Category</th>
+                <th>Sizes</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody id="admin-products-list">
-              <tr><td colspan="6" style="text-align:center; color:var(--color-text-muted); padding:32px;">Loading products...</td></tr>
+              <tr><td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:32px;">Loading products…</td></tr>
             </tbody>
           </table>
         </div>
@@ -82,22 +83,32 @@
         <div class="section-header">
           <h2>Homepage Management</h2>
         </div>
-        <div class="card" style="max-width:600px;">
-          <h3 style="font-size:1rem; font-weight:700; margin-bottom:24px; font-family:var(--font-body);">Hero Banner</h3>
-          <form>
+        <div class="card" style="max-width:640px;">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:24px;font-family:var(--font-body);">Hero Banner</h3>
+          <form id="homepage-form">
             <div class="form-group">
-              <label>Hero Title</label>
-              <input type="text" class="form-control" value="Elevate Your Style">
+              <label for="hero-title-input">Hero Title *</label>
+              <input type="text" id="hero-title-input" class="form-control" value="Elevate Your Style" required placeholder="Hero heading text">
             </div>
             <div class="form-group">
-              <label>Hero Subtitle</label>
-              <input type="text" class="form-control" value="Discover the premium collection crafted for the modern individual.">
+              <label for="hero-subtitle-input">Hero Subtitle *</label>
+              <input type="text" id="hero-subtitle-input" class="form-control" value="Discover the premium collection crafted for the modern individual." required placeholder="Hero subtitle text">
             </div>
             <div class="form-group">
-              <label>Hero Image Upload</label>
-              <input type="file" class="form-control" style="padding:10px;">
+              <label for="hero-image-upload">Hero Image (JPG/PNG/WebP, max 5MB)</label>
+              <input type="file" id="hero-image-upload" class="form-control" accept=".jpg,.jpeg,.png,.webp" style="padding:10px;">
             </div>
-            <button type="button" class="btn btn-primary btn-sm">Save Changes</button>
+            <hr style="margin:28px 0;border-color:var(--color-border);">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:20px;font-family:var(--font-body);">Offer Banner</h3>
+            <div class="form-group">
+              <label for="offer-title-input">Offer Title</label>
+              <input type="text" id="offer-title-input" class="form-control" value="Exclusive Summer Sale" placeholder="e.g. Exclusive Summer Sale">
+            </div>
+            <div class="form-group">
+              <label for="offer-desc-input">Offer Description</label>
+              <input type="text" id="offer-desc-input" class="form-control" value="Get up to 30% off on all luxury items." placeholder="Short description">
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Banner Changes</button>
           </form>
         </div>
       </section>
@@ -107,6 +118,34 @@
         <div class="section-header">
           <h2>Customer Reviews</h2>
         </div>
+
+        <!-- Add Review Form -->
+        <div class="card" style="max-width:560px;margin-bottom:28px;">
+          <h3 style="font-size:0.9rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:20px;">Add a Review</h3>
+          <form id="admin-review-form">
+            <div class="form-group">
+              <label for="review-name">Customer Name *</label>
+              <input type="text" id="review-name" class="form-control" placeholder="Customer full name" required>
+            </div>
+            <div class="form-group">
+              <label for="review-rating">Rating *</label>
+              <select id="review-rating" class="form-control" required>
+                <option value="" disabled selected>Select rating</option>
+                <option value="5">★★★★★ — 5 Stars</option>
+                <option value="4">★★★★☆ — 4 Stars</option>
+                <option value="3">★★★☆☆ — 3 Stars</option>
+                <option value="2">★★☆☆☆ — 2 Stars</option>
+                <option value="1">★☆☆☆☆ — 1 Star</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="review-message">Review Message *</label>
+              <textarea id="review-message" class="form-control" rows="3" placeholder="Minimum 10 characters…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Add Review</button>
+          </form>
+        </div>
+
         <div class="card table-container">
           <table class="admin-table">
             <thead>
@@ -130,7 +169,7 @@
           <h2>Contact Messages</h2>
         </div>
         <div class="card">
-          <p style="color:var(--color-text-muted); font-size:0.9rem;">No new messages.</p>
+          <p style="color:var(--color-text-muted);font-size:0.9rem;">No new messages. Messages submitted via the contact form will appear here.</p>
         </div>
       </section>
 
@@ -139,21 +178,50 @@
         <div class="section-header">
           <h2>Store Settings</h2>
         </div>
-        <div class="card" style="max-width:600px;">
-          <form>
+        <div class="card" style="max-width:640px;">
+          <form id="settings-form">
+
+            <h3 style="font-size:0.9rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:20px;">General</h3>
             <div class="form-group">
-              <label>Shop Name</label>
-              <input type="text" class="form-control" value="LUXE Premium Clothing">
+              <label for="settings-shopname">Shop Name *</label>
+              <input type="text" id="settings-shopname" class="form-control" value="LUXE Premium Clothing" required>
             </div>
             <div class="form-group">
-              <label>WhatsApp Number</label>
-              <input type="text" class="form-control" value="1234567890">
+              <label for="settings-whatsapp">WhatsApp Number * (digits only)</label>
+              <input type="tel" id="settings-whatsapp" class="form-control" value="1234567890" placeholder="10-digit number" required>
+            </div>
+
+            <hr style="margin:24px 0;border-color:var(--color-border);">
+            <h3 style="font-size:0.9rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:20px;">Store Info</h3>
+            <div class="form-group">
+              <label for="settings-address">Store Address *</label>
+              <input type="text" id="settings-address" class="form-control" value="123 Luxury Avenue, Fashion District, NY 10001" required>
             </div>
             <div class="form-group">
-              <label>Store Address</label>
-              <input type="text" class="form-control" value="123 Luxury Avenue, Fashion District, NY 10001">
+              <label for="settings-phone">Store Phone</label>
+              <input type="tel" id="settings-phone" class="form-control" value="+1 (555) 123-4567" placeholder="+91 00000 00000">
             </div>
-            <button type="button" class="btn btn-primary btn-sm">Save Settings</button>
+            <div class="form-group">
+              <label for="settings-hours">Business Hours</label>
+              <input type="text" id="settings-hours" class="form-control" value="Mon–Sat: 10AM – 8PM | Sun: Closed" placeholder="e.g. Mon–Sat: 10AM – 8PM">
+            </div>
+            <div class="form-group">
+              <label for="settings-map">Google Maps Embed URL</label>
+              <input type="url" id="settings-map" class="form-control" placeholder="https://www.google.com/maps/embed?...">
+            </div>
+
+            <hr style="margin:24px 0;border-color:var(--color-border);">
+            <h3 style="font-size:0.9rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:20px;">Social Media</h3>
+            <div class="form-group">
+              <label for="settings-instagram">Instagram URL</label>
+              <input type="url" id="settings-instagram" class="form-control" placeholder="https://instagram.com/yourbrand">
+            </div>
+            <div class="form-group">
+              <label for="settings-facebook">Facebook URL</label>
+              <input type="url" id="settings-facebook" class="form-control" placeholder="https://facebook.com/yourbrand">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-sm">Save Settings</button>
           </form>
         </div>
       </section>
@@ -161,19 +229,22 @@
       <!-- ── Product Modal ── -->
       <div id="product-modal" class="modal">
         <div class="modal-content">
-          <h2 id="modal-title" style="font-size:1.4rem; margin-bottom:24px;">Add Product</h2>
+          <h2 id="modal-title" style="font-size:1.4rem;margin-bottom:24px;">Add Product</h2>
           <form id="product-form">
             <input type="hidden" id="product-id">
+
             <div class="form-group">
-              <label>Name</label>
-              <input type="text" id="product-name" class="form-control" required>
+              <label for="product-name">Product Name *</label>
+              <input type="text" id="product-name" class="form-control" placeholder="e.g. Obsidian Velvet Jacket" required>
             </div>
+
             <div class="form-group">
-              <label>Price (₹)</label>
-              <input type="number" id="product-price" class="form-control" required>
+              <label for="product-price">Price (₹) *</label>
+              <input type="number" id="product-price" class="form-control" placeholder="e.g. 29999" min="1" required>
             </div>
+
             <div class="form-group">
-              <label>Category</label>
+              <label for="product-category">Category *</label>
               <select id="product-category" class="form-control" required>
                 <option value="" disabled selected>Select a category</option>
                 <option value="Casuals">Casuals</option>
@@ -182,21 +253,35 @@
                 <option value="Trending">Trending</option>
               </select>
             </div>
+
             <div class="form-group">
-              <label>Product Image</label>
-              <input type="file" id="product-image-file" class="form-control" accept="image/*" style="padding:10px;">
-              <input type="hidden" id="product-image">
-              <img id="current-image-preview" src="" style="width:80px; height:96px; object-fit:cover; margin-top:12px; display:none; border-radius:2px; border:1px solid var(--color-border);">
+              <label for="product-description">Description</label>
+              <textarea id="product-description" class="form-control" rows="2" placeholder="Short product description…"></textarea>
             </div>
+
             <div class="form-group">
-              <label>Sizes (comma separated)</label>
+              <label for="product-image-file">Product Image (JPG/PNG/WebP, max 5MB)</label>
+              <input type="file" id="product-image-file" class="form-control" accept=".jpg,.jpeg,.png,.webp" style="padding:10px;">
+              <input type="hidden" id="product-image">
+              <img id="current-image-preview" src="" alt="Preview"
+                   style="width:80px;height:96px;object-fit:cover;margin-top:12px;display:none;border-radius:2px;border:1px solid var(--color-border);">
+              <button type="button" id="remove-image-btn"
+                      style="display:none;margin-top:8px;background:none;border:none;color:var(--color-error);font-size:0.78rem;cursor:pointer;font-family:var(--font-body);text-decoration:underline;">
+                Remove Image
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label for="product-sizes">Sizes * (comma separated)</label>
               <input type="text" id="product-sizes" class="form-control" placeholder="S, M, L, XL" required>
             </div>
-            <div class="form-group" style="display:flex; align-items:center; gap:10px;">
-              <input type="checkbox" id="product-soldout" style="width:18px; height:18px; accent-color:var(--color-accent); cursor:pointer;">
-              <label for="product-soldout" style="margin:0; text-transform:none; letter-spacing:0; font-weight:500; color:var(--color-text-secondary);">Mark as Sold Out</label>
+
+            <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" id="product-soldout" style="width:18px;height:18px;accent-color:var(--color-accent);cursor:pointer;">
+              <label for="product-soldout" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;color:var(--color-text-secondary);">Mark as Sold Out</label>
             </div>
-            <div style="display:flex; gap:12px; margin-top:28px;">
+
+            <div style="display:flex;gap:12px;margin-top:28px;">
               <button type="submit" class="btn btn-primary">Save Product</button>
               <button type="button" id="close-modal-btn" class="btn btn-ghost">Cancel</button>
             </div>
@@ -207,7 +292,30 @@
     </main>
   </div>
 
+  <script>
+    // Remove Image button
+    const removeImgBtn = document.getElementById('remove-image-btn');
+    const imgPreview   = document.getElementById('current-image-preview');
+    const imgHidden    = document.getElementById('product-image');
+    const imgFile      = document.getElementById('product-image-file');
+
+    document.getElementById('product-image-file')?.addEventListener('change', () => {
+      if (imgFile.files.length > 0) {
+        removeImgBtn.style.display = 'inline-block';
+      }
+    });
+
+    removeImgBtn?.addEventListener('click', () => {
+      imgPreview.src            = '';
+      imgPreview.style.display  = 'none';
+      imgHidden.value           = '';
+      imgFile.value             = '';
+      removeImgBtn.style.display = 'none';
+    });
+  </script>
+
   <script src="../js/api.js" type="module"></script>
+  <script src="../js/validation.js" type="module"></script>
   <script src="js/admin.js" type="module"></script>
 </body>
 </html>

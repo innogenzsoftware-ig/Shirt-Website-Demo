@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUXE — Premium Clothing | Home</title>
+  <title>DEMO — Premium Clothing | Home</title>
   <meta name="description" content="Discover our luxury clothing collection. Premium quality and modern aesthetics crafted for the discerning individual.">
 
   <link rel="stylesheet" href="css/variables.css">
@@ -16,11 +16,11 @@
   <!-- ═══ NAVBAR ═══ -->
   <nav class="navbar" id="navbar">
     <div class="navbar-inner">
-      <a href="index.html" class="nav-logo">LUX<span>E</span></a>
+      <a href="index.html" class="nav-logo">DEM<span>O</span></a>
 
       <div class="nav-links" id="nav-links">
-        <a href="index.html" class="active">Home</a>
-        <a href="collection.html">Collection</a>
+        <a href="#home" class="active">Home</a>
+        <a href="#collection">Collection</a>
         <a href="#contact">Contact</a>
       </div>
 
@@ -44,7 +44,7 @@
   </nav>
 
   <!-- ═══ HERO ═══ -->
-  <header class="hero" id="hero-section">
+  <header class="hero" id="home">
     <div class="hero-visual">
       <img
         src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1974&auto=format&fit=crop"
@@ -62,7 +62,7 @@
         Discover our premium collection crafted for the modern individual — where timeless design meets impeccable quality.
       </p>
       <div class="hero-actions">
-        <a href="collection.html" class="btn btn-primary btn-lg">Shop Collection</a>
+        <a href="#collection" class="btn btn-primary btn-lg">Shop Collection</a>
         <a href="#trending" class="btn btn-ghost btn-lg">Trending Now</a>
       </div>
       <div class="hero-stats">
@@ -90,7 +90,7 @@
           <svg class="feature-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           <div>
             <div class="feature-text-primary">Free Shipping</div>
-            <div class="feature-text-secondary">On orders over ₹999</div>
+            <div class="feature-text-secondary">On orders over ₹599</div>
           </div>
         </div>
         <div class="feature-item">
@@ -129,7 +129,45 @@
         <p class="loading-text">Loading trending products...</p>
       </div>
       <div style="text-align:center; margin-top:48px;">
-        <a href="collection.html" class="btn btn-outline btn-lg">View Full Collection</a>
+        <a href="#collection" class="btn btn-outline btn-lg">View Full Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COLLECTION HEADER ═══ -->
+  <header class="collection-header" id="collection" style="margin-top: 80px;">
+    <div class="container">
+      <div class="collection-header-inner">
+        <div>
+          <span class="section-label">All Styles</span>
+          <h2 class="section-title" style="margin-bottom: 12px; font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--color-text);">Our Collection</h2>
+          <p style="color: var(--color-text-muted); font-size: 0.95rem;">Explore our full range of premium apparel, curated for every occasion.</p>
+        </div>
+        <div class="filters" id="category-filters">
+          <!-- Dynamically built by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ COLLECTION GRID ═══ -->
+  <section class="collection-grid-container" style="padding-bottom: 80px;">
+    <div class="container">
+
+      <!-- Controls: count + sort -->
+      <div class="collection-controls" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--color-border); margin-bottom: 36px; flex-wrap: wrap;">
+        <span id="results-count" style="font-size: 0.82rem; color: var(--color-text-muted); font-weight: 500; letter-spacing: 0.04em;"></span>
+        <select id="sort-select" aria-label="Sort products" style="appearance: none; -webkit-appearance: none; background: var(--color-surface); border: 1px solid var(--color-border-dark); color: var(--color-text); padding: 9px 36px 9px 14px; font-size: 0.82rem; font-family: var(--font-body); font-weight: 500; border-radius: 2px; cursor: pointer; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239A9A9A'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 12px center; transition: border-color 0.2s;">
+          <option value="default">Sort: Default</option>
+          <option value="newest">Newest First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="popular">Most Popular</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="collection-grid">
+        <p class="loading-text">Loading collection…</p>
       </div>
     </div>
   </section>
@@ -152,7 +190,7 @@
         </div>
         <h2 id="offer-title">Exclusive<br>Summer Sale</h2>
         <p id="offer-desc">Get up to 30% off on all luxury items. A curated selection of premium pieces — limited time only.</p>
-        <a href="collection.html" id="offer-btn" class="btn btn-accent btn-lg">Explore Offers</a>
+        <a href="#collection" id="offer-btn" class="btn btn-accent btn-lg">Explore Offers</a>
       </div>
     </div>
   </section>
@@ -179,6 +217,27 @@
         <h2 class="section-title">Get in Touch</h2>
       </div>
       <div class="contact-grid">
+        <!-- Brand Info & Social Redirection -->
+        <div class="brand-contact-info" style="display: flex; flex-direction: column; gap: 24px; padding-top: 8px;">
+          <div class="footer-logo" style="margin-bottom: 4px; font-size: 2.2rem; color: var(--color-text);">DEMO</div>
+          <p style="font-size: 1.1rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-accent); margin-top: -12px;">Clothing Store</p>
+          
+          <div class="contact-socials-list" style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px; max-width: 280px;">
+            <a id="contact-whatsapp" href="#" target="_blank" class="btn btn-outline" style="justify-content: flex-start; gap: 12px; padding: 12px 24px; border-color: var(--color-border-dark);">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.005 5.277 5.286-.005 11.758-.005c3.132 0 6.082 1.22 8.307 3.439 2.225 2.219 3.45 5.166 3.447 8.303-.005 6.485-5.286 11.767-11.758 11.767-2.002 0-3.968-.511-5.7-1.483L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.378 0 9.756-4.379 9.76-9.761.002-2.596-1.01-5.036-2.85-6.878C16.54 2.124 14.1 1.11 11.51 1.112c-5.378 0-9.756 4.379-9.76 9.761-.001 1.737.479 3.429 1.393 4.93L2.14 21.66l6.092-1.597z"/></svg>
+              <span>WhatsApp Us</span>
+            </a>
+            <a id="contact-instagram" href="#" target="_blank" class="btn btn-outline" style="justify-content: flex-start; gap: 12px; padding: 12px 24px; border-color: var(--color-border-dark);">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a id="contact-youtube" href="#" target="_blank" class="btn btn-outline" style="justify-content: flex-start; gap: 12px; padding: 12px 24px; border-color: var(--color-border-dark);">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Contact Form -->
         <div class="contact-form-card">
           <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:28px; font-weight:600;">Send us a Message</h3>
@@ -192,38 +251,24 @@
               <input type="email" id="contact-email" class="form-control" placeholder="you@example.com" required>
             </div>
             <div class="form-group">
-              <label for="contact-phone">Phone Number</label>
-              <input type="tel" id="contact-phone" class="form-control" placeholder="+91 00000 00000" required>
+              <label for="contact-service">What service do you need?</label>
+              <select id="contact-service" class="form-control" style="appearance: none; -webkit-appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239A9A9A'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px;" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option value="Website Development">🌐 Website Development</option>
+                <option value="Logo & Design">🎨 Logo &amp; Design (Logos, Posters, Banners)</option>
+                <option value="Mobile App Development">📱 Mobile App Development</option>
+                <option value="AI Solutions & Chatbots">🤖 AI Solutions &amp; Chatbots</option>
+                <option value="Presentation & Documents">📄 Presentation &amp; Documents</option>
+                <option value="Other">✨ Other / Custom Requirement</option>
+              </select>
             </div>
             <div class="form-group">
               <label for="contact-message">Message</label>
-              <textarea id="contact-message" class="form-control" rows="5" placeholder="How can we help you?" required></textarea>
+              <textarea id="contact-message" class="form-control" rows="4" placeholder="Describe your project, requirements, or anything else..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full">Send Message</button>
             <p id="contact-status" style="margin-top: 14px; display: none; font-size:0.9rem;"></p>
           </form>
-        </div>
-
-        <!-- Store Info & Map -->
-        <div class="store-info">
-          <div class="info-block">
-            <h3>Store Details</h3>
-            <div class="info-item">
-              <svg class="info-item-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="store-address">123 Luxury Avenue, Fashion District, NY 10001</span>
-            </div>
-            <div class="info-item">
-              <svg class="info-item-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 6.18 2 2 0 015 4h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 11.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18v-.08z"/></svg>
-              <span id="store-phone">+1 (555) 123-4567</span>
-            </div>
-            <div class="info-item">
-              <svg class="info-item-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span id="store-hours">Mon–Sat: 10AM – 8PM &nbsp;|&nbsp; Sun: Closed</span>
-            </div>
-          </div>
-          <div class="map-container" id="map-container">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin" width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
         </div>
       </div>
     </div>
@@ -233,7 +278,7 @@
   <section id="newsletter">
     <div class="container">
       <span class="section-label" style="display:block; text-align:center;">Stay Updated</span>
-      <h2 class="section-title centered">Join the LUXE Club</h2>
+      <h2 class="section-title centered">Join the DEMO Club</h2>
       <p class="newsletter-sub">Subscribe to receive exclusive offers, early access to new collections, and styling inspiration.</p>
       <form class="newsletter-form" onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:var(--color-accent); padding:16px 20px; font-weight:600; font-size:0.9rem;\'>✓ Thank you for subscribing!</p>';">
         <input type="email" placeholder="Enter your email address" required>
@@ -247,14 +292,14 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-logo">LUXE</div>
+          <div class="footer-logo">DEMO</div>
           <p class="footer-tagline">Redefining premium apparel with timeless aesthetics and uncompromising quality.</p>
         </div>
         <div class="footer-section">
           <h4>Navigate</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="collection.html">Collection</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collection">Collection</a></li>
             <li><a href="cart.html">Cart</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -267,10 +312,23 @@
             <li><a href="#">Return Policy</a></li>
           </ul>
         </div>
+        <div class="footer-section" style="border-left: 1px solid rgba(255,255,255,0.1); padding-left: 20px;">
+          <h4 style="color: var(--color-accent); font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px;">Created by Innogenz</h4>
+          <a href="innogenz_contact.html" style="text-decoration: none;"><div class="innogenz-brand" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: 0.05em; margin-bottom: 12px; transition: color 0.2s;">INNOGENZ</div></a>
+          <div class="footer-socials" style="display: flex; gap: 16px; margin-bottom: 16px;">
+            <a href="mailto:innogenzsoftware.ig@gmail.com" title="Email" style="color: rgba(255,255,255,0.6); transition: color 0.2s;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+            <a href="https://instagram.com" target="_blank" title="Instagram" style="color: rgba(255,255,255,0.6); transition: color 0.2s;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="https://youtube.com" target="_blank" title="YouTube" style="color: rgba(255,255,255,0.6); transition: color 0.2s;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+          </div>
+          <a href="innogenz_contact.html" style="display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.5); font-size: 0.82rem; font-weight: 600; text-decoration: none; padding: 8px 16px; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; transition: all 0.2s;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact Us
+          </a>
+        </div>
       </div>
       <hr class="footer-divider">
       <div class="footer-bottom">
-        <p>&copy; 2026 LUXE Premium Clothing. All rights reserved.</p>
+        <p>&copy; 2026 DEMO Premium Clothing. All rights reserved.</p>
         <p style="color:rgba(255,255,255,0.3);">Crafted with ♥</p>
       </div>
     </div>
@@ -296,6 +354,7 @@
   <script src="js/firebase-config.js" type="module"></script>
   <script src="js/store.js" type="module"></script>
   <script src="js/api.js" type="module"></script>
+  <script src="js/validation.js" type="module"></script>
   <script src="js/index.js" type="module"></script>
 </body>
 </html>
