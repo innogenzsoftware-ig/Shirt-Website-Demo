@@ -11,10 +11,13 @@ const STORE_WHATSAPP_NUMBER = '8056787602';
 
 function getFormattedWhatsAppNumber(numStr) {
   let digits = (numStr || '').replace(/\D/g, '');
+  if (!digits || digits === '1234567890' || digits === '911234567890') {
+    return '918056787602';
+  }
   if (digits.length === 10) {
     digits = '91' + digits;
   }
-  return digits || '918056787602';
+  return digits;
 }
 
 document.addEventListener('DOMContentLoaded', () => {

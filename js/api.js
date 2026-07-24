@@ -111,7 +111,11 @@ export const api = {
       instagram: '',
       facebook: ''
     };
-    const stored = JSON.parse(localStorage.getItem('luxe_settings'));
+    let stored = JSON.parse(localStorage.getItem('luxe_settings'));
+    if (stored && (stored.whatsapp === '1234567890' || !stored.whatsapp)) {
+      stored.whatsapp = '918056787602';
+      localStorage.setItem('luxe_settings', JSON.stringify(stored));
+    }
     return new Promise(resolve => setTimeout(() => resolve(stored || defaultSettings), 300));
   },
 
