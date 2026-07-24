@@ -103,7 +103,7 @@ export const api = {
       offerTitle: 'Exclusive<br>Shirt Sale',
       offerDesc: 'Get up to 30% off on all luxury shirts. A curated selection of premium pieces — limited time only.',
       shopName: 'DEMO',
-      whatsapp: '1234567890',
+      whatsapp: '918056787602',
       address: '123 Luxury Avenue, Fashion District, NY 10001',
       phone: '+1 (555) 123-4567',
       hours: 'Mon–Sat: 10AM – 8PM &nbsp;|&nbsp; Sun: Closed',

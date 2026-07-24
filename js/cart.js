@@ -1,3 +1,4 @@
+import { api } from './api.js';
 import { store } from './store.js';
 import { toast, validate } from './validation.js';
 
@@ -7,6 +8,14 @@ import { toast, validate } from './validation.js';
 ═══════════════════════════════════════════════════ */
 
 const STORE_WHATSAPP_NUMBER = '8056787602';
+
+function getFormattedWhatsAppNumber(numStr) {
+  let digits = (numStr || '').replace(/\D/g, '');
+  if (digits.length === 10) {
+    digits = '91' + digits;
+  }
+  return digits || '918056787602';
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCart();
@@ -164,7 +173,7 @@ function renderCart() {
   updateSummary(store.getCartTotal());
 
   // ── WhatsApp Checkout ──
-  document.getElementById('whatsapp-checkout')?.addEventListener('click', () => {
+  document.getElementById('whatsapp-checkout')?.addEventListener('click', async () => {
     const cart = store.getCart();
     if (cart.length === 0) {
       toast.error('Empty Cart', 'Please add items to your cart before checking out.');
@@ -198,7 +207,17 @@ function renderCart() {
     msg += `*Total: ₹${total.toLocaleString('en-IN')}*\n\n`;
     msg += `Please confirm availability and share payment details. Thank you!`;
 
-    const url = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    let targetNum = getFormattedWhatsAppNumber(STORE_WHATSAPP_NUMBER);
+    try {
+      const settings = await api.getSettings();
+      if (settings && settings.whatsapp) {
+        targetNum = getFormattedWhatsAppNumber(settings.whatsapp);
+      }
+    } catch (e) {
+      // Fallback
+    }
+
+    const url = `https://wa.me/${targetNum}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
     toast.success('Opening WhatsApp', 'Your order details have been prepared.');
   });

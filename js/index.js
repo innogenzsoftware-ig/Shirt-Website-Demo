@@ -34,7 +34,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (settings.hours) { const el = document.getElementById('store-hours'); if (el) el.innerHTML = settings.hours; }
     if (settings.whatsapp) {
       const waLink = document.getElementById('contact-whatsapp');
-      if (waLink) waLink.href = `https://wa.me/${settings.whatsapp}`;
+      let waDigits = settings.whatsapp.replace(/\D/g, '');
+      if (waDigits.length === 10) waDigits = '91' + waDigits;
+      if (waLink) waLink.href = `https://wa.me/${waDigits}`;
     }
     if (settings.instagram) {
       const instaLink = document.getElementById('contact-instagram');
