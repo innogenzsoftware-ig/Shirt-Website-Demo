@@ -12,6 +12,7 @@ firebase-debug.*.log*
 .dataconnect/
 
 # Security & Credentials Protection
+js/firebase-config.js
 .env
 .env.local
 .env.*.local
