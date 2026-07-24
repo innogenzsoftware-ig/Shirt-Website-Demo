@@ -7,17 +7,19 @@ import { toast, validate } from './validation.js';
    & WhatsApp ordering
 ═══════════════════════════════════════════════════ */
 
-const STORE_WHATSAPP_NUMBER = '8056787602';
+const COUNTRY_CODE = "91";
+const STORE_WHATSAPP_NUMBER = "8056787602";
 
-function getFormattedWhatsAppNumber(numStr) {
-  let digits = (numStr || '').replace(/\D/g, '');
-  if (!digits || digits === '1234567890' || digits === '911234567890') {
-    return '918056787602';
+function getFormattedWhatsAppNumber(raw) {
+  if (!raw) return '918056787602';
+  let digits = String(raw).replace(/\D/g, '');
+  if (digits.startsWith('0') && digits.length === 11) {
+    digits = digits.substring(1);
   }
   if (digits.length === 10) {
     digits = '91' + digits;
   }
-  return digits;
+  return digits || '918056787602';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -220,7 +222,7 @@ function renderCart() {
       // Fallback
     }
 
-    const url = `https://wa.me/${targetNum}?text=${encodeURIComponent(msg)}`;
+    const url = `https://api.whatsapp.com/send?phone=${targetNum}&text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
     toast.success('Opening WhatsApp', 'Your order details have been prepared.');
   });
