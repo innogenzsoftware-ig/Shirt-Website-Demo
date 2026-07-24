@@ -1,49 +1,55 @@
-// Mock API for development since Firebase credentials aren't provided yet.
-// This mimics the structure of what the Firebase API would look like.
+// API module for products, reviews, and settings management
 
-let MOCK_PRODUCTS = JSON.parse(localStorage.getItem('luxe_mock_products')) || [
-  { id: '1',  name: 'Obsidian Velvet Jacket',      price: 34999,  sizes: ['S','M','L'],         category: 'Formals',  isSoldOut: false, description: 'Luxurious velvet texture with tailored silhouette.',      image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&auto=format&fit=crop&q=60' },
-  { id: '2',  name: 'Champagne Silk Blouse',        price: 18999,  sizes: ['S','M'],             category: 'Formals',  isSoldOut: false, description: 'Pure silk blouse with champagne finish.',                  image: 'https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500&auto=format&fit=crop&q=60' },
-  { id: '3',  name: 'Midnight Tailored Trousers',   price: 24999,  sizes: ['M','L','XL'],        category: 'Formals',  isSoldOut: true,  description: 'Sharp midnight-black tailored trousers.',                 image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&auto=format&fit=crop&q=60' },
-  { id: '4',  name: 'Golden Weave Knit',            price: 14999,  sizes: ['S','L'],             category: 'Casuals',  isSoldOut: false, description: 'Soft knit with golden thread weave detail.',             image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&auto=format&fit=crop&q=60' },
-  { id: '5',  name: 'Onyx Evening Gown',            price: 74999,  sizes: ['S','M'],             category: 'Trending', isSoldOut: false, description: 'Elegant onyx gown for evening occasions.',               image: 'https://images.unsplash.com/photo-1566160984852-c286d9a04a62?w=500&auto=format&fit=crop&q=60' },
-  { id: '6',  name: 'Cashmere Trench Coat',         price: 99999,  sizes: ['M','L','XL'],        category: 'Trending', isSoldOut: false, description: '100% cashmere trench coat, structured and elegant.',     image: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=500&auto=format&fit=crop&q=60' },
-  { id: '7',  name: 'Classic Leather Loafers',      price: 29999,  sizes: ['8','9','10','11'],   category: 'Casuals',  isSoldOut: false, description: 'Hand-crafted leather loafers with cushioned sole.',       image: 'https://images.unsplash.com/photo-1533827432537-70133748f5c8?w=500&auto=format&fit=crop&q=60' },
-  { id: '8',  name: 'Linen Drop-Shoulder Shirt',    price: 12999,  sizes: ['S','M','L','XL'],    category: 'Linen',    isSoldOut: false, description: 'Breathable linen shirt with relaxed drop-shoulder fit.', image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&auto=format&fit=crop&q=60' },
-  { id: '9',  name: 'Linen Relaxed Trousers',       price: 9999,   sizes: ['S','M','L'],         category: 'Linen',    isSoldOut: false, description: 'Lightweight linen trousers with elasticated waist.',     image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&auto=format&fit=crop&q=60' },
-  { id: '10', name: 'Linen Co-ord Set',             price: 22999,  sizes: ['S','M','L'],         category: 'Linen',    isSoldOut: false, description: 'Matching linen co-ord set, perfect for summer.',         image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&auto=format&fit=crop&q=60' },
-  { id: '11', name: 'Structured Noir Blazer',        price: 45999,  sizes: ['S','M','L'],         category: 'Formals',  isSoldOut: false, description: 'Sharp noir blazer with structured shoulders.',           image: 'https://images.unsplash.com/photo-1592312693856-3c0780447190?w=500&auto=format&fit=crop&q=60' },
-  { id: '12', name: 'Cargo Utility Joggers',         price: 15999,  sizes: ['S','M','L','XL'],    category: 'Casuals',  isSoldOut: false, description: 'Multi-pocket cargo joggers for everyday casual wear.',   image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&auto=format&fit=crop&q=60' },
-  { id: '13', name: 'Cashmere V-Neck Sweater',       price: 21999,  sizes: ['M','L','XL'],        category: 'Casuals',  isSoldOut: false, description: 'Fine cashmere sweater in classic V-neck style.',         image: 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=500&auto=format&fit=crop&q=60' },
-  { id: '14', name: 'Trending Oversized Hoodie',     price: 13999,  sizes: ['S','M','L','XL'],    category: 'Trending', isSoldOut: false, description: 'Viral oversized hoodie in premium fleece fabric.',       image: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500&auto=format&fit=crop&q=60' },
-  { id: '15', name: 'Viral Crop Co-ord Set',         price: 18999,  sizes: ['S','M','L'],         category: 'Trending', isSoldOut: false, description: 'Trending crop co-ord set featured in social media.',     image: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=500&auto=format&fit=crop&q=60' },
-  { id: '16', name: 'Linen Kurta Shirt',             price: 11999,  sizes: ['S','M','L','XL'],    category: 'Linen',    isSoldOut: false, description: 'Traditional linen kurta shirt with modern cut.',         image: 'https://images.unsplash.com/photo-1596755094514-f87e32f6b717?w=500&auto=format&fit=crop&q=60' }
+const INITIAL_SHIRTS = [
+  { id: '1',  name: 'Classic Oxford Cotton Shirt',          price: 1899, sizes: ['S','M','L','XL'], category: 'Formal Shirts',  isSoldOut: false, description: 'Premium 100% Oxford cotton shirt with crisp button-down collar.', image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&auto=format&fit=crop&q=80' },
+  { id: '2',  name: 'Casual Chambray Denim Shirt',         price: 2199, sizes: ['S','M','L'],      category: 'Casual Shirts',  isSoldOut: false, description: 'Soft-washed chambray denim shirt for a timeless relaxed vibe.', image: 'https://images.unsplash.com/photo-1596755094514-f87e32f6b717?w=600&auto=format&fit=crop&q=80' },
+  { id: '3',  name: 'Pure White Premium Formal Shirt',       price: 2499, sizes: ['M','L','XL'],     category: 'Formal Shirts',  isSoldOut: false, description: 'Sharp tailored white shirt with double-cuff details.', image: 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600&auto=format&fit=crop&q=80' },
+  { id: '4',  name: 'Vintage Cuban Collar Linen Shirt',     price: 1999, sizes: ['S','M','L','XL'], category: 'Linen Shirts',   isSoldOut: false, description: 'Ultra-breathable linen shirt with classic open Cuban collar.', image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&auto=format&fit=crop&q=80' },
+  { id: '5',  name: 'Abstract Botanical Printed Shirt',     price: 1799, sizes: ['S','M','L'],      category: 'Printed Shirts', isSoldOut: false, description: 'Vibrant graphic botanical print shirt crafted in smooth rayon fabric.', image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80' },
+  { id: '6',  name: 'Streetwear Oversized Drop-Shoulder',   price: 2299, sizes: ['M','L','XL'],     category: 'Oversized Shirts', isSoldOut: false, description: 'Relaxed drop-shoulder oversized shirt with contemporary streetwear aesthetic.', image: 'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&auto=format&fit=crop&q=80' },
+  { id: '7',  name: 'Midnight Navy Slim-Fit Shirt',        price: 2099, sizes: ['S','M','L','XL'], category: 'Formal Shirts',  isSoldOut: false, description: 'Deep navy blue tailored slim-fit shirt made with stretch cotton blend.', image: 'https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=600&auto=format&fit=crop&q=80' },
+  { id: '8',  name: 'Resort Stripe Casual Linen Shirt',     price: 1899, sizes: ['S','M','L'],      category: 'Linen Shirts',   isSoldOut: false, description: 'Vertical resort stripe pattern in light linen cotton blend.', image: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=600&auto=format&fit=crop&q=80' },
+  { id: '9',  name: 'Retro Flannel Checked Shirt',          price: 1999, sizes: ['S','M','L','XL'], category: 'Casual Shirts',  isSoldOut: false, description: 'Cozy brushed cotton flannel shirt featuring vintage plaid check.', image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&auto=format&fit=crop&q=80' },
+  { id: '10', name: 'Textured Corduroy Casual Shirt',       price: 2399, sizes: ['M','L','XL'],     category: 'Casual Shirts',  isSoldOut: false, description: 'Fine ribbed corduroy shirt with horn buttons and chest pockets.', image: 'https://images.unsplash.com/photo-1563630423918-b58f07336ac9?w=600&auto=format&fit=crop&q=80' },
+  { id: '11', name: 'Satin Silk Evening Party Shirt',       price: 2799, sizes: ['S','M','L'],      category: 'Formal Shirts',  isSoldOut: false, description: 'Lustrous satin finish shirt perfect for evening events and celebrations.', image: 'https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600&auto=format&fit=crop&q=80' },
+  { id: '12', name: 'Hawaiian Tropical Printed Shirt',      price: 1699, sizes: ['S','M','L','XL'], category: 'Printed Shirts', isSoldOut: false, description: 'Lightweight tropical palm print resort shirt for summer holidays.', image: 'https://images.unsplash.com/photo-1626497764746-6dc36546b388?w=600&auto=format&fit=crop&q=80' },
+  { id: '13', name: 'Pastel Sage Green Linen Shirt',       price: 2199, sizes: ['S','M','L'],      category: 'Linen Shirts',   isSoldOut: false, description: 'Soft pastel sage green linen shirt with breathable natural feel.', image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&auto=format&fit=crop&q=80' },
+  { id: '14', name: 'Monochrome Geometric Printed Shirt',  price: 1899, sizes: ['M','L','XL'],     category: 'Printed Shirts', isSoldOut: false, description: 'Modern black and white geometric art pattern printed shirt.', image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&auto=format&fit=crop&q=80' },
+  { id: '15', name: 'Boxy Fit Heavyweight Oversized Shirt', price: 2599, sizes: ['S','M','L','XL'], category: 'Oversized Shirts', isSoldOut: false, description: 'Heavyweight cotton drill boxy fit shirt with twin patch pockets.', image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80' },
+  { id: '16', name: 'Mandarin Collar Minimalist Shirt',     price: 1999, sizes: ['S','M','L','XL'], category: 'Casual Shirts',  isSoldOut: false, description: 'Clean band collar shirt in premium cotton poplin.', image: 'https://images.unsplash.com/photo-1596755094514-f87e32f6b717?w=600&auto=format&fit=crop&q=80' }
 ];
 
+// Always load shirt products
+let storedProducts = JSON.parse(localStorage.getItem('luxe_mock_products'));
+if (!storedProducts || !storedProducts.some(p => p.name.toLowerCase().includes('shirt'))) {
+  storedProducts = INITIAL_SHIRTS;
+  localStorage.setItem('luxe_mock_products', JSON.stringify(storedProducts));
+}
+let MOCK_PRODUCTS = storedProducts;
+
 let MOCK_REVIEWS = JSON.parse(localStorage.getItem('luxe_mock_reviews')) || [
-  { id: '1', name: 'Eleanor Vance', rating: 5, message: 'Absolutely stunning quality. The velvet jacket feels like a dream and fits perfectly.' },
-  { id: '2', name: 'Marcus Thorne', rating: 5, message: 'Premium packaging and fast delivery. The customer service was exceptional when I had a sizing query.' },
-  { id: '3', name: 'Sophia Laurent', rating: 5, message: 'I wore the Onyx Evening Gown to a gala and received compliments all night. Worth every penny.' },
-  { id: '4', name: 'James Kensington', rating: 5, message: 'The attention to detail on the leather loafers is unmatched. Will definitely be purchasing again.' }
+  { id: '1', name: 'Eleanor Vance', rating: 5, message: 'Absolutely stunning quality. The Oxford Cotton Shirt fits like a dream and the fabric is top tier.' },
+  { id: '2', name: 'Marcus Thorne', rating: 5, message: 'Fast shipping and great packaging. The Cuban collar linen shirt is lightweight and super stylish.' },
+  { id: '3', name: 'Sophia Laurent', rating: 5, message: 'Wore the Satin Silk shirt to a wedding and received compliments all night. Worth every penny.' },
+  { id: '4', name: 'James Kensington', rating: 5, message: 'The drop-shoulder oversized shirt has an incredible fit. Will definitely buy more.' }
 ];
 
 export const api = {
   async getProducts() {
-    // Simulate network delay
-    return new Promise(resolve => setTimeout(() => resolve(MOCK_PRODUCTS), 600));
+    return new Promise(resolve => setTimeout(() => resolve(MOCK_PRODUCTS), 300));
   },
   
   async getTrendingProducts() {
-    return new Promise(resolve => setTimeout(() => resolve(MOCK_PRODUCTS.slice(0, 10)), 600));
+    return new Promise(resolve => setTimeout(() => resolve(MOCK_PRODUCTS.slice(0, 8)), 300));
   },
 
   async getReviews() {
-    return new Promise(resolve => setTimeout(() => resolve(MOCK_REVIEWS), 400));
+    return new Promise(resolve => setTimeout(() => resolve(MOCK_REVIEWS), 300));
   },
 
   async submitContactForm(data) {
-    console.log('Contact form submitted to Firebase:', data);
-    return new Promise(resolve => setTimeout(() => resolve({ success: true }), 800));
+    console.log('Contact form submitted:', data);
+    return new Promise(resolve => setTimeout(() => resolve({ success: true }), 500));
   },
 
   async addProduct(product) {
@@ -92,10 +98,10 @@ export const api = {
 
   async getSettings() {
     const defaultSettings = {
-      heroTitle: 'Elevate<br><em>Your Style</em>',
-      heroSubtitle: 'Discover our premium collection crafted for the modern individual — where timeless design meets impeccable quality.',
-      offerTitle: 'Exclusive<br>Summer Sale',
-      offerDesc: 'Get up to 30% off on all luxury items. A curated selection of premium pieces — limited time only.',
+      heroTitle: 'Crafted<br><em>Premium Shirts</em>',
+      heroSubtitle: 'Discover our exclusive shirt collection — meticulously tailored for comfort, modern style, and impeccable elegance.',
+      offerTitle: 'Exclusive<br>Shirt Sale',
+      offerDesc: 'Get up to 30% off on all luxury shirts. A curated selection of premium pieces — limited time only.',
       shopName: 'DEMO',
       whatsapp: '1234567890',
       address: '123 Luxury Avenue, Fashion District, NY 10001',

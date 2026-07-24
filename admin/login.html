@@ -149,7 +149,7 @@
       <form id="login-form">
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input type="email" id="email" class="form-control" placeholder="admin@luxe.com" required>
+          <input type="email" id="email" class="form-control" placeholder="admin1@gmail.com" required>
         </div>
         <div class="form-group">
           <label for="password">Password</label>
@@ -158,15 +158,27 @@
         <button type="submit" class="btn btn-primary btn-full">Sign In to Dashboard</button>
       </form>
 
-      <p class="login-footer">Demo mode: any credentials will grant access.</p>
+      <p class="login-footer">Credentials: <strong>admin1@gmail.com</strong> / <strong>admin1234</strong></p>
     </div>
   </div>
 
   <script type="module">
-    document.getElementById('login-form').addEventListener('submit', (e) => {
+    const form = document.getElementById('login-form');
+    const errorMsg = document.getElementById('error-msg');
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      localStorage.setItem('luxe_admin_auth', 'true');
-      window.location.href = 'dashboard.html';
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (email === 'admin1@gmail.com' && password === 'admin1234') {
+        errorMsg.style.display = 'none';
+        localStorage.setItem('luxe_admin_auth', 'true');
+        window.location.href = 'dashboard.html';
+      } else {
+        errorMsg.style.display = 'block';
+        errorMsg.textContent = 'Invalid credentials. Use admin1@gmail.com / admin1234';
+      }
     });
   </script>
 </body>

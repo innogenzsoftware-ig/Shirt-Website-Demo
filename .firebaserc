@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "shirt-website-22f1c"
-  }
+    "default": "shirt-web-demo"
+  },
+  "targets": {},
+  "etags": {}
 }
