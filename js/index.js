@@ -150,7 +150,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       const data = {
         name:      validate.sanitize(document.getElementById('contact-name').value),
         email:     validate.sanitize(document.getElementById('contact-email').value),
-        service:   validate.sanitize(document.getElementById('contact-service').value),
         message:   validate.sanitize(document.getElementById('contact-message').value),
         timestamp: new Date().toISOString(),
       };

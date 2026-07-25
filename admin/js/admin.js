@@ -95,10 +95,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const modal       = document.getElementById('product-modal');
   const addBtn      = document.getElementById('add-product-btn');
   const closeBtn    = document.getElementById('close-modal-btn');
+  const closeBtnIcon = document.getElementById('close-modal-btn-icon');
   const productForm = document.getElementById('product-form');
   const imageFileInput  = document.getElementById('product-image-file');
   const imageHiddenInput = document.getElementById('product-image');
   const imagePreview    = document.getElementById('current-image-preview');
+  const imagePreviewWrap = document.getElementById('image-preview-wrap');
 
   // ── Image File Handler with Validation ─────────
   imageFileInput?.addEventListener('change', e => {
@@ -132,8 +134,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // ── Close Modal ─────────────────────────────────
   closeBtn?.addEventListener('click', () => closeModal());
+  closeBtnIcon?.addEventListener('click', () => closeModal());
   modal?.addEventListener('click', e => {
     if (e.target === modal) closeModal();
+  });
+
+  // ── Keyboard: Escape closes modal ───────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
   });
 
   function openModal(mode, product = null) {
@@ -142,6 +150,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     productForm.querySelectorAll('.form-control').forEach(el => {
       el.classList.remove('lx-valid', 'lx-invalid');
     });
+    if (imagePreviewWrap) imagePreviewWrap.style.display = 'none';
     imagePreview.style.display = 'none';
     imageHiddenInput.value     = '';
 
@@ -158,8 +167,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('product-description').value = product.description || '';
       imageHiddenInput.value = product.image || '';
       if (product.image) {
-        imagePreview.src          = product.image;
+        imagePreview.src = product.image;
         imagePreview.style.display = 'block';
+        if (imagePreviewWrap) imagePreviewWrap.style.display = 'flex';
       }
     }
     modal.classList.add('active');
@@ -233,72 +243,111 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
+  // ── Update Stats Row ────────────────────────────
+  function updateStats(products) {
+    const total    = products.length;
+    const sold     = products.filter(p => p.isSoldOut).length;
+    const avail    = total - sold;
+    const cats     = new Set(products.map(p => p.category)).size;
+    const elTotal  = document.getElementById('stat-total');
+    const elAvail  = document.getElementById('stat-available');
+    const elSold   = document.getElementById('stat-soldout');
+    const elCats   = document.getElementById('stat-categories');
+    if (elTotal)  elTotal.textContent  = total;
+    if (elAvail)  elAvail.textContent  = avail;
+    if (elSold)   elSold.textContent   = sold;
+    if (elCats)   elCats.textContent   = cats;
+  }
+
   // ── Load & Render Products Table ────────────────
+  let _allProducts = [];
+
   async function loadProducts() {
     const tbody = document.getElementById('admin-products-list');
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--color-text-muted);">
-      <span class="lx-spinner" style="border-color:rgba(0,0,0,0.15);border-top-color:var(--color-accent);width:18px;height:18px;"></span>
-      Loading…
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--color-text-muted);">
+      <span class="lx-spinner" style="border-color:rgba(0,0,0,0.12);border-top-color:var(--color-accent);width:20px;height:20px;"></span>
     </td></tr>`;
 
     try {
       const products = await api.getProducts();
-      tbody.innerHTML = '';
-
-      if (!products.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:32px;">No products found. Click "+ Add Product" to get started.</td></tr>';
-        return;
-      }
-
-      products.forEach(p => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/52x64'"></td>
-          <td><strong>${p.name}</strong>${p.description ? `<br><span style="font-size:0.78rem;color:var(--color-text-muted)">${p.description.slice(0,60)}${p.description.length>60?'…':''}</span>` : ''}</td>
-          <td>₹${p.price.toLocaleString('en-IN')}</td>
-          <td>${p.category}</td>
-          <td>${p.sizes.join(', ')}</td>
-          <td><span class="status-badge ${p.isSoldOut ? 'status-sold' : 'status-active'}">${p.isSoldOut ? 'Sold Out' : 'Available'}</span></td>
-          <td>
-            <button class="action-btn edit-btn" data-id="${p.id}">Edit</button>
-            <button class="action-btn delete delete-btn" data-id="${p.id}">Delete</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      // Edit buttons
-      tbody.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const prod = products.find(p => p.id === btn.dataset.id);
-          if (prod) openModal('edit', prod);
-        });
-      });
-
-      // Delete buttons
-      tbody.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const prod = products.find(p => p.id === btn.dataset.id);
-          showConfirm(
-            `Delete "${prod?.name}"?`,
-            'This action cannot be undone.',
-            async () => {
-              try {
-                await api.deleteProduct(btn.dataset.id);
-                toast.success('Product Deleted', `"${prod?.name}" has been removed.`);
-                await loadProducts();
-              } catch {
-                toast.error('Delete Failed', 'Could not delete product. Please try again.');
-              }
-            }
-          );
-        });
-      });
+      _allProducts = products;
+      updateStats(products);
+      renderProductRows(products);
     } catch {
       tbody.innerHTML = '<tr><td colspan="7" style="color:var(--color-error);padding:20px;">Failed to load products.</td></tr>';
       toast.error('Load Error', 'Could not load products from the server.');
     }
   }
+
+  function renderProductRows(products) {
+    const tbody = document.getElementById('admin-products-list');
+    tbody.innerHTML = '';
+
+    if (!products.length) {
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><p>No products found.<br>Click "+ Add Shirt" to get started.</p></div></td></tr>`;
+      return;
+    }
+
+    products.forEach(p => {
+      const tr = document.createElement('tr');
+      tr.dataset.name = p.name.toLowerCase();
+      tr.innerHTML = `
+        <td><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/52x64?text=DEMO'"></td>
+        <td>
+          <strong style="font-size:0.88rem;color:var(--color-text);">${p.name}</strong>
+          ${p.description ? `<br><span style="font-size:0.76rem;color:var(--color-text-muted);line-height:1.4;">${p.description.slice(0,55)}${p.description.length>55?'…':''}</span>` : ''}
+        </td>
+        <td style="font-weight:600;color:var(--color-text);">₹${p.price.toLocaleString('en-IN')}</td>
+        <td style="white-space:nowrap;">${p.category}</td>
+        <td><span style="font-size:0.8rem;color:var(--color-text-muted);">${p.sizes.join(', ')}</span></td>
+        <td><span class="status-badge ${p.isSoldOut ? 'status-sold' : 'status-active'}">${p.isSoldOut ? 'Sold Out' : 'Available'}</span></td>
+        <td style="white-space:nowrap;">
+          <button class="action-btn edit-btn" data-id="${p.id}">Edit</button>
+          <button class="action-btn delete delete-btn" data-id="${p.id}">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Edit buttons
+    tbody.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prod = _allProducts.find(p => p.id === btn.dataset.id);
+        if (prod) openModal('edit', prod);
+      });
+    });
+
+    // Delete buttons
+    tbody.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const prod = _allProducts.find(p => p.id === btn.dataset.id);
+        showConfirm(
+          `Delete "${prod?.name}"?`,
+          'This action cannot be undone.',
+          async () => {
+            try {
+              await api.deleteProduct(btn.dataset.id);
+              toast.success('Product Deleted', `"${prod?.name}" has been removed.`);
+              await loadProducts();
+            } catch {
+              toast.error('Delete Failed', 'Could not delete product. Please try again.');
+            }
+          }
+        );
+      });
+    });
+  }
+
+  // ── Live Product Search ──────────────────────────
+  document.getElementById('product-search')?.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) { renderProductRows(_allProducts); return; }
+    const filtered = _allProducts.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    );
+    renderProductRows(filtered);
+  });
 
   await loadProducts();
 
