@@ -259,55 +259,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (elCats)   elCats.textContent   = cats;
   }
 
-  // ── View Mode Switcher (Grid vs Table) ──────────
-  let _currentViewMode = localStorage.getItem('admin_product_view') || 'grid';
-  const gridContainer  = document.getElementById('admin-products-grid');
-  const tableWrap      = document.getElementById('admin-products-table-wrap');
-  const viewToggleBar  = document.getElementById('view-toggle-bar');
-
-  function setViewMode(mode) {
-    _currentViewMode = mode;
-    localStorage.setItem('admin_product_view', mode);
-
-    if (viewToggleBar) {
-      viewToggleBar.querySelectorAll('.view-toggle-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === mode);
-      });
-    }
-
-    if (mode === 'grid') {
-      if (gridContainer) gridContainer.style.display = 'grid';
-      if (tableWrap)     tableWrap.style.display     = 'none';
-    } else {
-      if (gridContainer) gridContainer.style.display = 'none';
-      if (tableWrap)     tableWrap.style.display     = 'block';
-    }
-  }
-
-  viewToggleBar?.querySelectorAll('.view-toggle-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      setViewMode(btn.dataset.view);
-    });
-  });
-
-  // Apply initial view mode
-  setViewMode(_currentViewMode);
-
-  // ── Load & Render Products Table / Grid ─────────
+  // ── Load & Render Products Table ────────────────
   let _allProducts = [];
 
   async function loadProducts() {
     const tbody = document.getElementById('admin-products-list');
-    if (tbody) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--color-text-muted);">
-        <span class="lx-spinner" style="border-color:rgba(0,0,0,0.12);border-top-color:var(--color-accent);width:20px;height:20px;"></span>
-      </td></tr>`;
-    }
-    if (gridContainer) {
-      gridContainer.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--color-text-muted);">
-        <span class="lx-spinner" style="border-color:rgba(0,0,0,0.12);border-top-color:var(--color-accent);width:24px;height:24px;"></span>
-      </div>`;
-    }
+    if (!tbody) return;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--color-text-muted);">
+      <span class="lx-spinner" style="border-color:rgba(0,0,0,0.12);border-top-color:var(--color-accent);width:20px;height:20px;display:inline-block;"></span>
+    </td></tr>`;
 
     try {
       const products = await api.getProducts();
@@ -315,99 +275,52 @@ document.addEventListener('DOMContentLoaded', async () => {
       updateStats(products);
       renderProductRows(products);
     } catch {
-      if (tbody) tbody.innerHTML = '<tr><td colspan="7" style="color:var(--color-error);padding:20px;">Failed to load products.</td></tr>';
-      if (gridContainer) gridContainer.innerHTML = '<div style="color:var(--color-error);padding:20px;">Failed to load products.</div>';
+      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--color-error);padding:20px;">Failed to load products.</td></tr>';
       toast.error('Load Error', 'Could not load products from the server.');
     }
   }
 
   function renderProductRows(products) {
     const tbody = document.getElementById('admin-products-list');
-    if (tbody) tbody.innerHTML = '';
-    if (gridContainer) gridContainer.innerHTML = '';
+    if (!tbody) return;
+    tbody.innerHTML = '';
 
     if (!products.length) {
-      const emptyHtml = `<div class="empty-state"><p>No shirts found.<br>Click "+ Add Shirt" to get started.</p></div>`;
-      if (tbody) tbody.innerHTML = `<tr><td colspan="7">${emptyHtml}</td></tr>`;
-      if (gridContainer) gridContainer.innerHTML = `<div style="grid-column:1/-1;">${emptyHtml}</div>`;
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><p>No shirts found.<br>Click "+ Add Shirt" to get started.</p></div></td></tr>`;
       return;
     }
 
-    // Render Grid Cards & Table Rows
-    products.forEach((p, index) => {
-      // 1. Grid Card
-      if (gridContainer) {
-        const card = document.createElement('div');
-        card.className = 'admin-product-card';
-        card.style.animationDelay = `${Math.min(index * 0.04, 0.4)}s`;
-        
-        const sizeBadges = p.sizes.map(s => `<span class="size-pill">${s}</span>`).join('');
-        const statusBadge = p.isSoldOut 
-          ? `<span class="status-badge status-sold card-status-badge">Sold Out</span>` 
-          : `<span class="status-badge status-active card-status-badge">Available</span>`;
-
-        card.innerHTML = `
-          <div class="card-img-wrap">
-            <img src="${p.image}" alt="${validate.sanitize(p.name)}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x500?text=LUXE'">
-            ${statusBadge}
-          </div>
-          <div class="card-body">
-            <span class="card-category-tag">${validate.sanitize(p.category)}</span>
-            <h3 class="card-title">${validate.sanitize(p.name)}</h3>
-            <div class="card-price-row">
-              <span class="card-price">₹${p.price.toLocaleString('en-IN')}</span>
-            </div>
-            <div class="card-sizes-list">
-              ${sizeBadges}
-            </div>
-            <div class="card-actions-row">
-              <button type="button" class="card-btn edit-btn" data-id="${p.id}">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                Edit
-              </button>
-              <button type="button" class="card-btn delete-btn" data-id="${p.id}">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
-                Delete
-              </button>
-            </div>
-          </div>
-        `;
-        gridContainer.appendChild(card);
-      }
-
-      // 2. Table Row
-      if (tbody) {
-        const tr = document.createElement('tr');
-        tr.dataset.name = p.name.toLowerCase();
-        tr.innerHTML = `
-          <td data-label="Image"><img src="${p.image}" alt="${validate.sanitize(p.name)}" loading="lazy" onerror="this.src='https://via.placeholder.com/52x64?text=DEMO'"></td>
-          <td data-label="Name">
-            <strong style="font-size:0.88rem;color:var(--color-text);">${validate.sanitize(p.name)}</strong>
-            ${p.description ? `<br><span style="font-size:0.76rem;color:var(--color-text-muted);line-height:1.4;">${validate.sanitize(p.description.slice(0,55))}${p.description.length>55?'…':''}</span>` : ''}
-          </td>
-          <td data-label="Price" style="font-weight:600;color:var(--color-text);">₹${p.price.toLocaleString('en-IN')}</td>
-          <td data-label="Category" style="white-space:nowrap;">${validate.sanitize(p.category)}</td>
-          <td data-label="Sizes"><span style="font-size:0.8rem;color:var(--color-text-muted);">${p.sizes.join(', ')}</span></td>
-          <td data-label="Status"><span class="status-badge ${p.isSoldOut ? 'status-sold' : 'status-active'}">${p.isSoldOut ? 'Sold Out' : 'Available'}</span></td>
-          <td data-label="Actions" style="white-space:nowrap;">
-            <button class="action-btn edit-btn" data-id="${p.id}">Edit</button>
-            <button class="action-btn delete delete-btn" data-id="${p.id}">Delete</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      }
+    products.forEach(p => {
+      const tr = document.createElement('tr');
+      tr.dataset.name = p.name.toLowerCase();
+      tr.innerHTML = `
+        <td data-label="Image"><img src="${p.image}" alt="${validate.sanitize(p.name)}" loading="lazy" onerror="this.src='https://via.placeholder.com/52x64?text=DEMO'"></td>
+        <td data-label="Name">
+          <strong style="font-size:0.88rem;color:var(--color-text);">${validate.sanitize(p.name)}</strong>
+          ${p.description ? `<br><span style="font-size:0.76rem;color:var(--color-text-muted);line-height:1.4;">${validate.sanitize(p.description.slice(0,55))}${p.description.length>55?'…':''}</span>` : ''}
+        </td>
+        <td data-label="Price" style="font-weight:600;color:var(--color-text);white-space:nowrap;">₹${p.price.toLocaleString('en-IN')}</td>
+        <td data-label="Category" style="white-space:nowrap;">${validate.sanitize(p.category)}</td>
+        <td data-label="Sizes"><span style="font-size:0.8rem;color:var(--color-text-muted);">${p.sizes.join(', ')}</span></td>
+        <td data-label="Status"><span class="status-badge ${p.isSoldOut ? 'status-sold' : 'status-active'}">${p.isSoldOut ? 'Sold Out' : 'Available'}</span></td>
+        <td data-label="Actions" class="actions-td" style="white-space:nowrap;">
+          <button type="button" class="action-btn edit-btn" data-id="${p.id}">Edit</button>
+          <button type="button" class="action-btn delete delete-btn" data-id="${p.id}">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
     });
 
-    // Edit buttons handler (works for both Grid & Table)
-    document.querySelectorAll('.edit-btn').forEach(btn => {
+    // Edit buttons
+    tbody.querySelectorAll('.edit-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const prod = _allProducts.find(p => p.id === btn.dataset.id);
         if (prod) openModal('edit', prod);
       });
     });
 
-    // Delete buttons handler (works for both Grid & Table)
-    document.querySelectorAll('.delete-btn').forEach(btn => {
+    // Delete buttons
+    tbody.querySelectorAll('.delete-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const prod = _allProducts.find(p => p.id === btn.dataset.id);
         showConfirm(
@@ -426,17 +339,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     });
   }
-
-  // ── Live Product Search ──────────────────────────
-  document.getElementById('product-search')?.addEventListener('input', e => {
-    const q = e.target.value.trim().toLowerCase();
-    if (!q) { renderProductRows(_allProducts); return; }
-    const filtered = _allProducts.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q)
-    );
-    renderProductRows(filtered);
-  });
 
   await loadProducts();
 
