@@ -114,35 +114,57 @@
         </div>
 
         <div class="section-header">
-          <h2>Product Management</h2>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div>
+            <h2>Product Management</h2>
+            <p class="section-subtitle">Manage catalog items, pricing, sizes, and stock availability.</p>
+          </div>
+          <div class="admin-controls-group">
             <div class="admin-search-bar">
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="product-search" placeholder="Search products…" aria-label="Search products">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="product-search" placeholder="Search shirts..." aria-label="Search products">
             </div>
+            
+            <div class="view-toggle-bar" id="view-toggle-bar" role="radiogroup" aria-label="Product display view">
+              <button type="button" class="view-toggle-btn active" data-view="grid" title="Grid View" aria-label="Grid View">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Grid</span>
+              </button>
+              <button type="button" class="view-toggle-btn" data-view="table" title="Table View" aria-label="Table View">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>List</span>
+              </button>
+            </div>
+
             <button id="add-product-btn" class="btn btn-primary btn-sm">+ Add Shirt</button>
           </div>
         </div>
 
-        <div class="card table-container">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Image</th>
-                <th>Name</th>
-                <th>Price</th>
-                <th>Category</th>
-                <th>Sizes</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-products-list">
-              <tr><td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:40px;">
-                <span class="lx-spinner" style="border-color:rgba(0,0,0,0.1);border-top-color:var(--color-accent);width:20px;height:20px;display:inline-block;"></span>
-              </td></tr>
-            </tbody>
-          </table>
+        <!-- Dynamic Product Container (Grid / Table) -->
+        <div id="products-view-container">
+          <!-- Grid View Container -->
+          <div id="admin-products-grid" class="products-grid-view"></div>
+
+          <!-- Table View Container -->
+          <div id="admin-products-table-wrap" class="card table-container" style="display:none;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Category</th>
+                  <th>Sizes</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-list">
+                <tr><td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:40px;">
+                  <span class="lx-spinner" style="border-color:rgba(0,0,0,0.1);border-top-color:var(--color-accent);width:20px;height:20px;display:inline-block;"></span>
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
